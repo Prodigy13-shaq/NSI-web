@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نادي الأدب الإسلامي | Nadi Sastera Islam (NSI)</title>
+  <meta name="description" content="Official portal for نادي الأدب الإسلامي (Nadi Sastera Islam): Batches (Mansoura, Qaysar, Adraa, Ihtiyat), Programs, Student Directory, ePanduan, Notes Hub, and Batch Magazines." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+  <!-- CINEMATIC ENTRANCE PRELOADER -->
+  <div class="entrance-preloader" id="entrance-preloader" aria-hidden="true">
+    <div class="entrance-aura"></div>
+    <div class="entrance-content">
+      <div class="entrance-logo-ring">
+        <img src="./assets/nsi-logo.jpg" alt="NSI Crest" class="entrance-logo" />
+      </div>
+      <div class="entrance-ar">نادي الأدب الإسلامي</div>
+      <div class="entrance-sub">NADI SASTERA ISLAM · PORTAL</div>
+      <div class="entrance-bar-track">
+        <div class="entrance-bar-fill" id="entrance-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="noise-overlay"></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- LEFT GLASSY SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <a href="#home" class="sidebar-logo-card">
+          <img src="./assets/nsi-logo.jpg" alt="Nadi Sastera Islam Logo" class="sidebar-logo-img" />
+          <div class="brand-text">
+            <div class="brand-title">نادي الأدب الإسلامي</div>
+            <span class="brand-sub" data-i18n="brandSub">NADI SASTERA ISLAM</span>
+          </div>
+        </a>
+
+        <nav class="sidebar-nav" style="margin-top:1.1rem;">
+          <a href="#home" class="nav-link active"><span class="nav-idx">00</span><span data-i18n="navHome">Dashboard</span></a>
+          <a href="#batches" class="nav-link"><span class="nav-idx">01</span><span data-i18n="navBatches">Batches</span></a>
+          <div class="sidebar-batch-list" id="sidebar-batch-list">
+            <button type="button" class="sidebar-batch-item" data-nav-batch="Mansoura">
+              <span class="batch-dot"></span>
+              <span>Mansoura</span>
+              <span class="batch-nav-ar">المنصورة</span>
+            </button>
+            <button type="button" class="sidebar-batch-item" data-nav-batch="Qaysar">
+              <span class="batch-dot"></span>
+              <span>Qaysar</span>
+              <span class="batch-nav-ar">قيصر</span>
+            </button>
+            <button type="button" class="sidebar-batch-item" data-nav-batch="Adraa">
+              <span class="batch-dot"></span>
+              <span>Adraa</span>
+              <span class="batch-nav-ar">عذراء</span>
+            </button>
+            <button type="button" class="sidebar-batch-item" data-nav-batch="Ihtiyat">
+              <span class="batch-dot"></span>
+              <span>Ihtiyat</span>
+              <span class="batch-nav-ar">احتياط</span>
+            </button>
+          </div>
+          <a href="#programs" class="nav-link"><span class="nav-idx">02</span><span data-i18n="navPrograms">Programs</span></a>
+          <a href="#students" class="nav-link"><span class="nav-idx">03</span><span data-i18n="navStudents">Directory</span></a>
+          <a href="#epanduan" class="nav-link"><span class="nav-idx">04</span><span data-i18n="navEpanduan">ePanduan</span></a>
+          <a href="#notes" class="nav-link"><span class="nav-idx">05</span><span data-i18n="navNotes">Notes</span></a>
+          <a href="#magazines" class="nav-link"><span class="nav-idx">06</span><span data-i18n="navMagazines">Magazines</span></a>
+          <a href="#admin" class="nav-link hidden" id="nav-admin-link"><span class="nav-idx">07</span><span data-i18n="navAdmin">Admin</span></a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="active-batch-indicator" class="badge badge-gold" style="text-align:center;">All Batches</div>
+        <button class="btn btn-primary btn-sm" id="sidebar-upload-btn" data-i18n="uploadNoteBtn">+ Upload Note</button>
+      </div>
+    </aside>
+
+    <!-- MAIN GLASSY WORKSPACE -->
+    <div class="workspace-main">
+      <!-- Top Utility Bar -->
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+          <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">NSI PORTAL · 50 GB DRIVE BACKEND</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <button class="lang-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">☀ Light</button>
+          <button class="lang-toggle" id="lang-toggle">عربي / EN</button>
+          <div id="google-signin-container"></div>
+          <div id="user-pill" class="hidden" style="display:flex;align-items:center;gap:0.5rem;">
+            <span class="badge badge-gold" id="user-badge">Admin</span>
+            <button class="btn btn-glass btn-sm" id="signout-btn" data-i18n="signOut">Sign Out</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Demo Banner -->
+      <div class="demo-ribbon hidden" id="demo-ribbon">
+        <span data-i18n="demoBanner">Interactive Preview Mode — Connect your Google Apps Script & Client ID in js/config.js to go live.</span>
+        <div class="demo-role-pills">
+          <span style="font-size:0.72rem;color:#94a3b8;">Preview Role:</span>
+          <button class="demo-role-btn" data-demo-role="student" data-demo-status="student">Student</button>
+          <button class="demo-role-btn" data-demo-role="student" data-demo-status="pending">Pending</button>
+          <button class="demo-role-btn" data-demo-role="member" data-demo-status="approved">Approved Member</button>
+          <button class="demo-role-btn active" data-demo-role="admin" data-demo-status="approved">Admin</button>
+        </div>
+      </div>
+
+      <!-- 00 / GLASSY DASHBOARD HERO -->
+      <section id="home">
+        <div class="hero-dashboard" id="hero-interactive-card">
+          <div>
+            <span class="hero-tag" data-i18n="heroTag">EST. ISLAMIC LITERATURE & HERITAGE COLLECTIVE</span>
+            <div class="hero-arabic-calligraphy">نادي الأدب الإسلامي</div>
+            <h1 class="hero-title">
+              <span data-i18n="heroTitle1">WHERE SACRED</span><br />
+              <span data-i18n="heroTitle2">LETTERS BREATHE</span>
+            </h1>
+            <p class="hero-sub" data-i18n="heroSub">
+              The digital sanctuary of نادي الأدب الإسلامي (NSI) — uniting cohorts, academic guides, shared scholarship, and living batch memories.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#batches" class="btn btn-primary" data-i18n="navBatches">Batches →</a>
+              <a href="#programs" class="btn btn-glass" data-i18n="heroCtaPrimary">▶ Explore Programs</a>
+              <a href="#notes" class="btn btn-glass" data-i18n="heroCtaSecondary">Access Notes Hub</a>
+            </div>
+          </div>
+
+          <div class="hero-logo-showcase" style="position:relative;z-index:2;">
+            <img src="./assets/nsi-logo.jpg" alt="Nadi Sastera Islam Official Crest" />
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;">
+              <span class="floating-pill">⚡ Real-time Club Hub</span>
+              <span class="floating-pill" style="animation-delay:1.2s;">✦ 4 Active Batches</span>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);text-align:center;">
+              MANSOURA · QAYSAR · ADRAA · IHTIYAT
+            </span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-cohorts">4</div>
+            <div class="stat-label" data-i18n="statCohorts">Active Cohorts</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-programs">3</div>
+            <div class="stat-label" data-i18n="statPrograms">Curated Programs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-notes">2</div>
+            <div class="stat-label" data-i18n="statNotes">Shared Notes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-magazines">4</div>
+            <div class="stat-label" data-i18n="statMagazines">Batch Magazines</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 / BATCHES HUB (Mansoura, Qaysar, Adraa, Ihtiyat) -->
+      <section id="batches" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / COHORT CHAPTERS</span>
+            <h2 class="section-title" data-i18n="secBatchesTitle">Our Batches & Cohorts</h2>
+            <p class="section-sub" data-i18n="secBatchesSub">Select a batch — Mansoura, Qaysar, Adraa, or Ihtiyat — to explore cohort stats, guides, and memories.</p>
+          </div>
+          <button class="btn btn-glass btn-sm" id="reset-batch-filter" data-i18n="batchAllBtn">Show All Batches</button>
+        </div>
+        <div class="batch-grid" id="batches-grid"></div>
+      </section>
+
+      <!-- 02 / PROGRAMS -->
+      <section id="programs" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / PROGRAMS & MEDIA</span>
+            <h2 class="section-title" data-i18n="secProgramsTitle">Programs & Gatherings</h2>
+            <p class="section-sub" data-i18n="secProgramsSub">Live initiatives and archived milestones of NSI.</p>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" data-program-tab="active" data-i18n="tabActive">Active Programs</button>
+            <button class="tab-btn" data-program-tab="past" data-i18n="tabPast">Past Programs</button>
+          </div>
+        </div>
+        <div class="card-grid" id="programs-grid"></div>
+      </section>
+
+      <!-- 03 / STUDENT DIRECTORY -->
+      <section id="students" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 / COHORT REGISTRY</span>
+            <h2 class="section-title" data-i18n="secStudentsTitle">Student Directory</h2>
+            <p class="section-sub" data-i18n="secStudentsSub">Cohort statistics and verified member registry.</p>
+          </div>
+        </div>
+        <div class="stats-grid" id="cohort-summary-grid" style="margin-bottom:1.5rem;"></div>
+        <div id="students-protected-area"></div>
+      </section>
+
+      <!-- 04 / EPANDUAN -->
+      <section id="epanduan" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04 / ACADEMIC COMPASS</span>
+            <h2 class="section-title" data-i18n="secEpanduanTitle">ePanduan</h2>
+            <p class="section-sub" data-i18n="secEpanduanSub">Semester subject selection guides curated for every batch.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <select class="select" id="epanduan-batch-filter"></select>
+          <select class="select" id="epanduan-sem-filter"></select>
+        </div>
+        <div class="card-grid" id="epanduan-grid"></div>
+      </section>
+
+      <!-- 05 / NOTES HUB -->
+      <section id="notes" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">05 / OPEN SCHOLARSHIP</span>
+            <h2 class="section-title" data-i18n="secNotesTitle">Scholarship & Notes Hub</h2>
+            <p class="section-sub" data-i18n="secNotesSub">Lecture notes and student-contributed summaries stored in Club Drive.</p>
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+            <div class="tabs">
+              <button class="tab-btn active" data-notes-tab="all" data-i18n="tabAllNotes">All Notes</button>
+              <button class="tab-btn" data-notes-tab="lecture" data-i18n="tabLectureNotes">Lecture Notes</button>
+              <button class="tab-btn" data-notes-tab="student" data-i18n="tabStudentNotes">Student Notes</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="open-upload-modal" data-i18n="uploadNoteBtn">+ Upload Note</button>
+          </div>
+        </div>
+        <div class="card-grid" id="notes-grid"></div>
+      </section>
+
+      <!-- 06 / BATCH MAGAZINES -->
+      <section id="magazines" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">06 / LIVING ARCHIVE</span>
+            <h2 class="section-title" data-i18n="secMagazinesTitle">Batch Magazines</h2>
+            <p class="section-sub" data-i18n="secMagazinesSub">Editorial chronicles and timeless memories of each graduating batch.</p>
+          </div>
+        </div>
+        <div class="card-grid" id="magazines-grid"></div>
+      </section>
+
+      <!-- 07 / ADMIN CONSOLE -->
+      <section id="admin" class="section hidden">
+        <div class="section-header">
+          <div>
+            <span class="section-index">07 / COMMITTEE CONSOLE</span>
+            <h2 class="section-title" data-i18n="secAdminTitle">Committee & Admin Console</h2>
+            <p class="section-sub" data-i18n="secAdminSub">Approve member Gmails and publish club records directly to Google Drive & Sheets.</p>
+          </div>
+        </div>
+
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+          <div class="glass-card">
+            <div>
+              <h3 class="card-title" data-i18n="adminUsersTab">Gmail Approvals</h3>
+              <p class="card-desc" id="storage-quota-text" style="margin-top:0.35rem;font-family:var(--font-mono);font-size:0.78rem;">Drive Cap: 0.00 / 50.00 GB</p>
+            </div>
+            <div id="admin-users-list" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+          </div>
+
+          <form class="glass-card" id="admin-program-form">
+            <h3 class="card-title">Publish Program</h3>
+            <input class="input" name="title_en" placeholder="Program Title (EN)" required />
+            <input class="input" name="title_ar" placeholder="عنوان البرنامج (AR)" dir="rtl" />
+            <input class="input" name="date" type="date" required />
+            <select class="select" name="status">
+              <option value="active">Active Program</option>
+              <option value="past">Past Program</option>
+            </select>
+            <input class="input" name="desc_en" placeholder="Short description (EN)" required />
+            <button class="btn btn-primary btn-sm" type="submit">Save to Google Sheet</button>
+          </form>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p data-i18n="footerText">نادي الأدب الإسلامي — Nadi Sastera Islam. Hosted on GitHub Pages · Powered by Google Drive & Apps Script.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Upload Note Modal -->
+  <div class="modal-backdrop" id="upload-modal">
+    <form class="modal-box" id="upload-note-form">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 class="card-title" data-i18n="uploadModalTitle">Upload Note to Club Drive</h3>
+        <button type="button" class="btn btn-glass btn-sm" id="close-upload-modal">✕</button>
+      </div>
+      <div class="form-group">
+        <label data-i18n="noteTitleLabel">Note Title</label>
+        <input class="input" name="title" required placeholder="e.g. Balaghah Chapter 3 Summary" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="noteCategoryLabel">Category</label>
+        <select class="select" name="category">
+          <option value="student">Student Notes</option>
+          <option value="lecture">Lecture Notes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="noteSubjectLabel">Subject / Course</label>
+        <input class="input" name="subject" required placeholder="e.g. ARB 2102" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="noteSemesterLabel">Semester</label>
+        <input class="input" name="semester" required placeholder="e.g. Sem 2" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="noteFileLabel">PDF / Document File (or Drive Link)</label>
+        <input class="input" type="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg" />
+        <input class="input" name="external_url" placeholder="Or paste Google Drive share URL (optional)" />
+      </div>
+      <button class="btn btn-primary" type="submit" data-i18n="submitNoteBtn">Upload to Drive</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
