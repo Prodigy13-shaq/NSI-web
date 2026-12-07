@@ -36,20 +36,24 @@
   <canvas id="webgl-canvas"></canvas>
 
   <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
     <!-- LEFT GLASSY SIDEBAR NAVIGATION -->
     <aside class="sidebar" id="sidebar">
-      <div>
-        <a href="#home" class="sidebar-logo-card">
-          <img src="./assets/nsi-logo.jpg" alt="Nadi Sastera Islam Logo" class="sidebar-logo-img" />
-          <div class="brand-text">
-            <div class="brand-title">نادي الأدب الإسلامي</div>
-            <span class="brand-sub" data-i18n="brandSub">NADI SASTERA ISLAM</span>
-          </div>
-        </a>
+      <div class="sidebar-top">
+        <div class="sidebar-header-row">
+          <a href="#home" class="sidebar-logo-card">
+            <img src="./assets/nsi-logo.jpg" alt="Nadi Sastera Islam Logo" class="sidebar-logo-img" />
+            <div class="brand-text">
+              <div class="brand-title">نادي الأدب الإسلامي</div>
+              <span class="brand-sub" data-i18n="brandSub">NADI SASTERA ISLAM</span>
+            </div>
+          </a>
+          <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Collapse or expand navigation" title="Collapse / Expand">⟨</button>
+        </div>
 
-        <nav class="sidebar-nav" style="margin-top:1.1rem;">
-          <a href="#home" class="nav-link active"><span class="nav-idx">00</span><span data-i18n="navHome">Dashboard</span></a>
-          <a href="#batches" class="nav-link"><span class="nav-idx">01</span><span data-i18n="navBatches">Batches</span></a>
+        <nav class="sidebar-nav" style="margin-top:0.85rem;">
+          <a href="#home" class="nav-link active" title="Dashboard"><span class="nav-icon">🏠</span><span class="nav-idx">00</span><span class="nav-label" data-i18n="navHome">Dashboard</span></a>
+          <a href="#batches" class="nav-link" title="Batches"><span class="nav-icon">✦</span><span class="nav-idx">01</span><span class="nav-label" data-i18n="navBatches">Batches</span></a>
           <div class="sidebar-batch-list" id="sidebar-batch-list">
             <button type="button" class="sidebar-batch-item" data-nav-batch="Mansoura">
               <span class="batch-dot"></span>
@@ -72,18 +76,21 @@
               <span class="batch-nav-ar">احتياط</span>
             </button>
           </div>
-          <a href="#programs" class="nav-link"><span class="nav-idx">02</span><span data-i18n="navPrograms">Programs</span></a>
-          <a href="#students" class="nav-link"><span class="nav-idx">03</span><span data-i18n="navStudents">Directory</span></a>
-          <a href="#epanduan" class="nav-link"><span class="nav-idx">04</span><span data-i18n="navEpanduan">ePanduan</span></a>
-          <a href="#notes" class="nav-link"><span class="nav-idx">05</span><span data-i18n="navNotes">Notes</span></a>
-          <a href="#magazines" class="nav-link"><span class="nav-idx">06</span><span data-i18n="navMagazines">Magazines</span></a>
-          <a href="#admin" class="nav-link hidden" id="nav-admin-link"><span class="nav-idx">07</span><span data-i18n="navAdmin">Admin</span></a>
+          <a href="#programs" class="nav-link" title="Programs"><span class="nav-icon">📅</span><span class="nav-idx">02</span><span class="nav-label" data-i18n="navPrograms">Programs</span></a>
+          <a href="#students" class="nav-link" title="Directory"><span class="nav-icon">👥</span><span class="nav-idx">03</span><span class="nav-label" data-i18n="navStudents">Directory</span></a>
+          <a href="#epanduan" class="nav-link" title="ePanduan"><span class="nav-icon">📘</span><span class="nav-idx">04</span><span class="nav-label" data-i18n="navEpanduan">ePanduan</span></a>
+          <a href="#notes" class="nav-link" title="Notes"><span class="nav-icon">📝</span><span class="nav-idx">05</span><span class="nav-label" data-i18n="navNotes">Notes</span></a>
+          <a href="#magazines" class="nav-link" title="Magazines"><span class="nav-icon">📖</span><span class="nav-idx">06</span><span class="nav-label" data-i18n="navMagazines">Magazines</span></a>
+          <a href="#admin" class="nav-link hidden" id="nav-admin-link" title="Admin"><span class="nav-icon">⚙</span><span class="nav-idx">07</span><span class="nav-label" data-i18n="navAdmin">Admin</span></a>
         </nav>
       </div>
 
       <div class="sidebar-footer">
         <div id="active-batch-indicator" class="badge badge-gold" style="text-align:center;">All Batches</div>
-        <button class="btn btn-primary btn-sm" id="sidebar-upload-btn" data-i18n="uploadNoteBtn">+ Upload Note</button>
+        <button class="btn btn-primary btn-sm" id="sidebar-upload-btn" title="Upload Note">
+          <span class="upload-btn-icon">+</span>
+          <span class="upload-btn-label" data-i18n="uploadNoteBtn">Upload Note</span>
+        </button>
       </div>
     </aside>
 
@@ -92,8 +99,8 @@
       <!-- Top Utility Bar -->
       <header class="topbar">
         <div style="display:flex;align-items:center;gap:0.75rem;">
-          <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
-          <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">NSI PORTAL · 50 GB DRIVE BACKEND</span>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+          <span class="topbar-subtitle" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">NSI PORTAL · 50 GB DRIVE BACKEND</span>
         </div>
 
         <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">

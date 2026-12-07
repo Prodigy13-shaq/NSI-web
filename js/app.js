@@ -473,16 +473,44 @@ function wireEvents() {
     });
   }
 
-  // Mobile sidebar & active nav link
+  // Collapsible / Shrinkable Sidebar (Desktop + Mobile Logo Rail)
   const sidebar = document.getElementById('sidebar');
-  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-    sidebar?.classList.toggle('open');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+  const setSidebarCollapsed = (collapsed) => {
+    if (!sidebar) return;
+    sidebar.classList.toggle('collapsed', collapsed);
+    document.body.classList.toggle('sidebar-collapsed', collapsed);
+    if (collapseBtn) {
+      collapseBtn.textContent = collapsed ? '⟩' : '⟨';
+    }
+    const isMobile = window.innerWidth <= 960;
+    backdrop?.classList.toggle('open', isMobile && !collapsed);
+    if (!isMobile) {
+      localStorage.setItem('nsi_sidebar_collapsed_v1', collapsed ? '1' : '0');
+    }
+  };
+
+  // Start shrunk on mobile (showing logo + directory icons), or restore desktop preference
+  const initialCollapsed = window.innerWidth <= 960
+    ? true
+    : localStorage.getItem('nsi_sidebar_collapsed_v1') === '1';
+  setSidebarCollapsed(initialCollapsed);
+
+  collapseBtn?.addEventListener('click', () => {
+    setSidebarCollapsed(!sidebar?.classList.contains('collapsed'));
   });
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    setSidebarCollapsed(!sidebar?.classList.contains('collapsed'));
+  });
+  backdrop?.addEventListener('click', () => setSidebarCollapsed(true));
+
   document.querySelectorAll('.sidebar-nav .nav-link').forEach((link) => {
     link.addEventListener('click', () => {
       document.querySelectorAll('.sidebar-nav .nav-link').forEach((l) => l.classList.remove('active'));
       link.classList.add('active');
-      sidebar?.classList.remove('open');
+      if (window.innerWidth <= 960) setSidebarCollapsed(true);
     });
   });
 
@@ -495,7 +523,7 @@ function wireEvents() {
       showToast(state.selectedBatch === 'all' ? 'Showing all batches' : `Filtered to ${state.selectedBatch}`);
       renderAll();
       document.getElementById('batches')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      sidebar?.classList.remove('open');
+      if (window.innerWidth <= 960) setSidebarCollapsed(true);
     });
   });
 
@@ -678,7 +706,7 @@ function initAnimations() {
 
   tl.from(
     '.sidebar',
-    { x: -32, opacity: 0, duration: 0.65, ease: 'power3.out' },
+    { opacity: 0, duration: 0.55, ease: 'power3.out', clearProps: 'opacity,transform' },
     '-=0.35'
   )
     .from(
