@@ -156,7 +156,7 @@ function renderGridOnly(root, ctx) {
               <span class="lecturer-avatar-fallback">${esc(initials)}</span>
               ${
                 photo
-                  ? `<img class="lecturer-avatar-img" src="${esc(photo)}" alt="${esc(primaryName)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+                  ? `<img class="lecturer-avatar-img" src="${esc(photo)}" alt="${esc(primaryName)}" loading="lazy" decoding="async" />`
                   : ''
               }
             </div>

@@ -1502,8 +1502,8 @@ html[data-theme="light"] .toast {
 .lecturer-avatar-orb {
   position: relative;
   overflow: hidden;
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 18px;
   display: grid;
   place-items: center;
