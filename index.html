@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نادي الأدب الإسلامي | Nadi Sastera Islam (NSI)</title>
-  <meta name="description" content="Official portal for نادي الأدب الإسلامي (Nadi Sastera Islam): Batches (Mansoura, Qaysar, Adraa, Ihtiyat), Programs, Student Directory, ePanduan, Notes Hub, and Batch Magazines." />
+  <meta name="description" content="Official portal for نادي الأدب الإسلامي (Nadi Sastera Islam): Batches (Mansoura, Qaysar, Adraa, Ihtiyat), FPBU USIM Lecturers, Programs, Student Directory, 126-Credit ePanduan, Exam Schedule, Obsidian Drive Vault, and Discussion Chat." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/style.css?v=3" />
+  <link rel="stylesheet" href="./css/style.css?v=4" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 </head>
 <body>
   <!-- CINEMATIC ENTRANCE PRELOADER -->
@@ -76,18 +78,21 @@
               <span class="batch-nav-ar">احتياط</span>
             </button>
           </div>
-          <a href="#programs" class="nav-link" title="Programs"><span class="nav-icon">📅</span><span class="nav-idx">02</span><span class="nav-label" data-i18n="navPrograms">Programs</span></a>
-          <a href="#students" class="nav-link" title="Directory"><span class="nav-icon">👥</span><span class="nav-idx">03</span><span class="nav-label" data-i18n="navStudents">Directory</span></a>
-          <a href="#epanduan" class="nav-link" title="ePanduan"><span class="nav-icon">📘</span><span class="nav-idx">04</span><span class="nav-label" data-i18n="navEpanduan">ePanduan</span></a>
-          <a href="#notes" class="nav-link" title="Notes"><span class="nav-icon">📝</span><span class="nav-idx">05</span><span class="nav-label" data-i18n="navNotes">Notes</span></a>
-          <a href="#magazines" class="nav-link" title="Magazines"><span class="nav-icon">📖</span><span class="nav-idx">06</span><span class="nav-label" data-i18n="navMagazines">Magazines</span></a>
-          <a href="#admin" class="nav-link hidden" id="nav-admin-link" title="Admin"><span class="nav-icon">⚙</span><span class="nav-idx">07</span><span class="nav-label" data-i18n="navAdmin">Admin</span></a>
+          <a href="#lecturers" class="nav-link" title="Lecturers"><span class="nav-icon">🎓</span><span class="nav-idx">02</span><span class="nav-label" data-i18n="navLecturers">Lecturers</span></a>
+          <a href="#programs" class="nav-link" title="Programs"><span class="nav-icon">📅</span><span class="nav-idx">03</span><span class="nav-label" data-i18n="navPrograms">Programs</span></a>
+          <a href="#students" class="nav-link" title="Directory"><span class="nav-icon">👥</span><span class="nav-idx">04</span><span class="nav-label" data-i18n="navStudents">Directory</span></a>
+          <a href="#epanduan" class="nav-link" title="ePanduan & Credits"><span class="nav-icon">📘</span><span class="nav-idx">05</span><span class="nav-label" data-i18n="navEpanduan">ePanduan &amp; Credits</span></a>
+          <a href="#exams" class="nav-link" title="Exam Schedule"><span class="nav-icon">🗓</span><span class="nav-idx">06</span><span class="nav-label" data-i18n="navExams">Exam Schedule</span></a>
+          <a href="#notes" class="nav-link" title="Obsidian Vault"><span class="nav-icon">📝</span><span class="nav-idx">07</span><span class="nav-label" data-i18n="navNotes">Obsidian Vault</span></a>
+          <a href="#chat" class="nav-link" title="Discussion Chat"><span class="nav-icon">💬</span><span class="nav-idx">08</span><span class="nav-label" data-i18n="navChat">Discussion Chat</span></a>
+          <a href="#magazines" class="nav-link" title="Magazines"><span class="nav-icon">📖</span><span class="nav-idx">09</span><span class="nav-label" data-i18n="navMagazines">Magazines</span></a>
+          <a href="#admin" class="nav-link hidden" id="nav-admin-link" title="Admin"><span class="nav-icon">⚙</span><span class="nav-idx">10</span><span class="nav-label" data-i18n="navAdmin">Admin</span></a>
         </nav>
       </div>
 
       <div class="sidebar-footer">
         <div id="active-batch-indicator" class="badge badge-gold" style="text-align:center;">All Batches</div>
-        <button class="btn btn-primary btn-sm" id="sidebar-upload-btn" title="Upload Note">
+        <button type="button" class="btn btn-primary btn-sm hidden" id="sidebar-upload-btn" title="Upload to Vault">
           <span class="upload-btn-icon">+</span>
           <span class="upload-btn-label" data-i18n="uploadNoteBtn">Upload Note</span>
         </button>
@@ -99,30 +104,31 @@
       <!-- Top Utility Bar -->
       <header class="topbar">
         <div style="display:flex;align-items:center;gap:0.75rem;">
-          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
-          <span class="topbar-subtitle" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">NSI PORTAL · 50 GB DRIVE BACKEND</span>
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+          <span class="topbar-subtitle" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">NSI PORTAL · 50 GB DRIVE &amp; SUPABASE</span>
         </div>
 
         <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
           <button class="lang-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">☀ Light</button>
-          <button class="lang-toggle" id="lang-toggle">عربي / EN</button>
+          <button class="lang-toggle" id="lang-toggle" type="button">عربي / EN</button>
+          <button class="btn btn-primary btn-sm" id="open-auth-modal-btn" type="button" data-i18n="portalLoginBtn">Sign In / Portal</button>
           <div id="google-signin-container"></div>
           <div id="user-pill" class="hidden" style="display:flex;align-items:center;gap:0.5rem;">
             <span class="badge badge-gold" id="user-badge">Admin</span>
-            <button class="btn btn-glass btn-sm" id="signout-btn" data-i18n="signOut">Sign Out</button>
+            <button type="button" class="btn btn-glass btn-sm" id="signout-btn" data-i18n="signOut">Sign Out</button>
           </div>
         </div>
       </header>
 
       <!-- Demo Banner -->
       <div class="demo-ribbon hidden" id="demo-ribbon">
-        <span data-i18n="demoBanner">Interactive Preview Mode — Connect your Google Apps Script & Client ID in js/config.js to go live.</span>
+        <span data-i18n="demoBanner">Interactive Preview Mode — Connect your Google Apps Script &amp; Supabase credentials in js/config.js to go live.</span>
         <div class="demo-role-pills">
-          <span style="font-size:0.72rem;color:#94a3b8;">Preview Role:</span>
-          <button class="demo-role-btn" data-demo-role="student" data-demo-status="student">Student</button>
-          <button class="demo-role-btn" data-demo-role="student" data-demo-status="pending">Pending</button>
-          <button class="demo-role-btn" data-demo-role="member" data-demo-status="approved">Approved Member</button>
-          <button class="demo-role-btn active" data-demo-role="admin" data-demo-status="approved">Admin</button>
+          <span style="font-size:0.72rem;color:var(--text-secondary);" data-i18n="previewRoleLabel">Preview Role:</span>
+          <button type="button" class="demo-role-btn" data-demo-role="student" data-demo-status="student">Student</button>
+          <button type="button" class="demo-role-btn" data-demo-role="lecturer" data-demo-status="approved">Lecturer</button>
+          <button type="button" class="demo-role-btn" data-demo-role="member" data-demo-status="approved">Approved Member</button>
+          <button type="button" class="demo-role-btn active" data-demo-role="admin" data-demo-status="approved">Admin</button>
         </div>
       </div>
 
@@ -130,7 +136,7 @@
       <section id="home">
         <div class="hero-dashboard" id="hero-interactive-card">
           <div>
-            <span class="hero-tag" data-i18n="heroTag">EST. ISLAMIC LITERATURE & HERITAGE COLLECTIVE</span>
+            <span class="hero-tag" data-i18n="heroTag">EST. ISLAMIC LITERATURE &amp; HERITAGE COLLECTIVE</span>
             <div class="hero-arabic-calligraphy">نادي الأدب الإسلامي</div>
             <h1 class="hero-title">
               <span data-i18n="heroTitle1">WHERE SACRED</span><br />
@@ -140,9 +146,9 @@
               The digital sanctuary of نادي الأدب الإسلامي (NSI) — uniting cohorts, academic guides, shared scholarship, and living batch memories.
             </p>
             <div class="hero-cta-row">
-              <a href="#batches" class="btn btn-primary" data-i18n="navBatches">Batches →</a>
-              <a href="#programs" class="btn btn-glass" data-i18n="heroCtaPrimary">▶ Explore Programs</a>
-              <a href="#notes" class="btn btn-glass" data-i18n="heroCtaSecondary">Access Notes Hub</a>
+              <a href="#batches" class="btn btn-primary" data-i18n="navBatches">Batches</a>
+              <a href="#programs" class="btn btn-glass" data-i18n="heroCtaPrimary">Explore Programs</a>
+              <a href="#notes" class="btn btn-glass" data-i18n="heroCtaSecondary">Access Obsidian Vault</a>
             </div>
           </div>
 
@@ -169,7 +175,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-num" id="stat-notes">2</div>
-            <div class="stat-label" data-i18n="statNotes">Shared Notes</div>
+            <div class="stat-label" data-i18n="statNotes">Vault Resources</div>
           </div>
           <div class="stat-card">
             <div class="stat-num" id="stat-magazines">4</div>
@@ -183,35 +189,48 @@
         <div class="section-header">
           <div>
             <span class="section-index">01 / COHORT CHAPTERS</span>
-            <h2 class="section-title" data-i18n="secBatchesTitle">Our Batches & Cohorts</h2>
+            <h2 class="section-title" data-i18n="secBatchesTitle">Our Batches &amp; Cohorts</h2>
             <p class="section-sub" data-i18n="secBatchesSub">Select a batch — Mansoura, Qaysar, Adraa, or Ihtiyat — to explore cohort stats, guides, and memories.</p>
           </div>
-          <button class="btn btn-glass btn-sm" id="reset-batch-filter" data-i18n="batchAllBtn">Show All Batches</button>
+          <button type="button" class="btn btn-glass btn-sm" id="reset-batch-filter" data-i18n="batchAllBtn">Show All Batches</button>
         </div>
         <div class="batch-grid" id="batches-grid"></div>
+        <div id="batch-demographics-root" style="margin-top:1.5rem;"></div>
       </section>
 
-      <!-- 02 / PROGRAMS -->
+      <!-- 02 / FPBU USIM LECTURERS -->
+      <section id="lecturers" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / FACULTY DIRECTORY</span>
+            <h2 class="section-title" data-i18n="secLecturersTitle">Arabic &amp; Islamic Literature Lecturers</h2>
+            <p class="section-sub" data-i18n="secLecturersSub">Verified FPBU USIM academic staff guiding NSI cohorts across Arabic language, literature, and Islamic heritage.</p>
+          </div>
+        </div>
+        <div id="lecturers-root"></div>
+      </section>
+
+      <!-- 03 / PROGRAMS -->
       <section id="programs" class="section">
         <div class="section-header">
           <div>
-            <span class="section-index">02 / PROGRAMS & MEDIA</span>
-            <h2 class="section-title" data-i18n="secProgramsTitle">Programs & Gatherings</h2>
+            <span class="section-index">03 / PROGRAMS &amp; MEDIA</span>
+            <h2 class="section-title" data-i18n="secProgramsTitle">Programs &amp; Gatherings</h2>
             <p class="section-sub" data-i18n="secProgramsSub">Live initiatives and archived milestones of NSI.</p>
           </div>
           <div class="tabs">
-            <button class="tab-btn active" data-program-tab="active" data-i18n="tabActive">Active Programs</button>
-            <button class="tab-btn" data-program-tab="past" data-i18n="tabPast">Past Programs</button>
+            <button type="button" class="tab-btn active" data-program-tab="active" data-i18n="tabActive">Active Programs</button>
+            <button type="button" class="tab-btn" data-program-tab="past" data-i18n="tabPast">Past Programs</button>
           </div>
         </div>
         <div class="card-grid" id="programs-grid"></div>
       </section>
 
-      <!-- 03 / STUDENT DIRECTORY -->
+      <!-- 04 / STUDENT DIRECTORY -->
       <section id="students" class="section">
         <div class="section-header">
           <div>
-            <span class="section-index">03 / COHORT REGISTRY</span>
+            <span class="section-index">04 / COHORT REGISTRY</span>
             <h2 class="section-title" data-i18n="secStudentsTitle">Student Directory</h2>
             <p class="section-sub" data-i18n="secStudentsSub">Cohort statistics and verified member registry.</p>
           </div>
@@ -220,47 +239,71 @@
         <div id="students-protected-area"></div>
       </section>
 
-      <!-- 04 / EPANDUAN -->
+      <!-- 05 / EPANDUAN & 126-CREDIT CALCULATOR -->
       <section id="epanduan" class="section">
         <div class="section-header">
           <div>
-            <span class="section-index">04 / ACADEMIC COMPASS</span>
-            <h2 class="section-title" data-i18n="secEpanduanTitle">ePanduan</h2>
-            <p class="section-sub" data-i18n="secEpanduanSub">Semester subject selection guides curated for every batch.</p>
+            <span class="section-index">05 / ACADEMIC COMPASS</span>
+            <h2 class="section-title" data-i18n="secEpanduanTitle">ePanduan &amp; 126-Credit Planner</h2>
+            <p class="section-sub" data-i18n="secEpanduanSub">Interactive USIM curriculum credit calculator and semester subject guides for every batch.</p>
           </div>
         </div>
-        <div class="filter-bar">
-          <select class="select" id="epanduan-batch-filter"></select>
-          <select class="select" id="epanduan-sem-filter"></select>
+        <div id="epanduan-calculator-root"></div>
+        <div style="margin-top:2rem;">
+          <div class="epanduan-guides-head" style="margin-bottom:1rem;">
+            <h3 class="card-title" data-i18n="epanduanGuidesHeading">Supplemental Drive Subject Guides</h3>
+            <p class="card-desc" data-i18n="epanduanGuidesSub">Filter curated subject reference folders stored in Club Drive.</p>
+          </div>
+          <div class="filter-bar">
+            <select class="select" id="epanduan-batch-filter"></select>
+            <select class="select" id="epanduan-sem-filter"></select>
+          </div>
+          <div class="card-grid" id="epanduan-grid"></div>
         </div>
-        <div class="card-grid" id="epanduan-grid"></div>
       </section>
 
-      <!-- 05 / NOTES HUB -->
+      <!-- 06 / EXAM SCHEDULE -->
+      <section id="exams" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">06 / TIMETABLE</span>
+            <h2 class="section-title" data-i18n="secExamsTitle">Examination Schedule</h2>
+            <p class="section-sub" data-i18n="secExamsSub">Final examination timetable across Tahun 1–4 (Ihtiyat, Adraa, Qaysar, and Mansoura).</p>
+          </div>
+        </div>
+        <div id="exams-root"></div>
+      </section>
+
+      <!-- 07 / OBSIDIAN DRIVE VAULT -->
       <section id="notes" class="section">
         <div class="section-header">
           <div>
-            <span class="section-index">05 / OPEN SCHOLARSHIP</span>
-            <h2 class="section-title" data-i18n="secNotesTitle">Scholarship & Notes Hub</h2>
-            <p class="section-sub" data-i18n="secNotesSub">Lecture notes and student-contributed summaries stored in Club Drive.</p>
+            <span class="section-index">07 / OBSIDIAN DRIVE VAULT</span>
+            <h2 class="section-title" data-i18n="secNotesTitle">Obsidian Notes &amp; Past Year Papers</h2>
+            <p class="section-sub" data-i18n="secNotesSub">Interlinked knowledge vault synced to NSI Google Drive (03_Notes &amp; 05_Past_Year_Papers). Read-only for members; Admin-only uploads.</p>
           </div>
-          <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
-            <div class="tabs">
-              <button class="tab-btn active" data-notes-tab="all" data-i18n="tabAllNotes">All Notes</button>
-              <button class="tab-btn" data-notes-tab="lecture" data-i18n="tabLectureNotes">Lecture Notes</button>
-              <button class="tab-btn" data-notes-tab="student" data-i18n="tabStudentNotes">Student Notes</button>
-            </div>
-            <button class="btn btn-primary btn-sm" id="open-upload-modal" data-i18n="uploadNoteBtn">+ Upload Note</button>
-          </div>
+          <button type="button" class="hidden" id="open-upload-modal" aria-hidden="true" tabindex="-1"></button>
         </div>
-        <div class="card-grid" id="notes-grid"></div>
+        <div id="vault-root"></div>
       </section>
 
-      <!-- 06 / BATCH MAGAZINES -->
+      <!-- 08 / DISCUSSION CHAT -->
+      <section id="chat" class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-index">08 / COMMUNITY FORUM</span>
+            <h2 class="section-title" data-i18n="secChatTitle">Academic &amp; Batch Discussion Chat</h2>
+            <p class="section-sub" data-i18n="secChatSub">Bilingual discussion channels uniting Students, FPBU Lecturers, and NSI Admins.</p>
+          </div>
+        </div>
+        <div id="chat-root"></div>
+      </section>
+
+      <!-- 09 / BATCH MAGAZINES -->
       <section id="magazines" class="section">
         <div class="section-header">
           <div>
-            <span class="section-index">06 / LIVING ARCHIVE</span>
+            <span class="section-index">09 / LIVING ARCHIVE</span>
             <h2 class="section-title" data-i18n="secMagazinesTitle">Batch Magazines</h2>
             <p class="section-sub" data-i18n="secMagazinesSub">Editorial chronicles and timeless memories of each graduating batch.</p>
           </div>
@@ -268,13 +311,13 @@
         <div class="card-grid" id="magazines-grid"></div>
       </section>
 
-      <!-- 07 / ADMIN CONSOLE -->
+      <!-- 10 / ADMIN CONSOLE -->
       <section id="admin" class="section hidden">
         <div class="section-header">
           <div>
-            <span class="section-index">07 / COMMITTEE CONSOLE</span>
-            <h2 class="section-title" data-i18n="secAdminTitle">Committee & Admin Console</h2>
-            <p class="section-sub" data-i18n="secAdminSub">Approve member Gmails and publish club records directly to Google Drive & Sheets.</p>
+            <span class="section-index">10 / COMMITTEE CONSOLE</span>
+            <h2 class="section-title" data-i18n="secAdminTitle">Committee &amp; Admin Console</h2>
+            <p class="section-sub" data-i18n="secAdminSub">Approve member Gmails and publish club records directly to Google Drive &amp; Sheets.</p>
           </div>
         </div>
 
@@ -303,45 +346,147 @@
       </section>
 
       <footer class="footer">
-        <p data-i18n="footerText">نادي الأدب الإسلامي — Nadi Sastera Islam. Hosted on GitHub Pages · Powered by Google Drive & Apps Script.</p>
+        <p data-i18n="footerText">نادي الأدب الإسلامي — Nadi Sastera Islam. Hosted on GitHub Pages · Powered by Google Drive, Apps Script &amp; Supabase.</p>
       </footer>
     </div>
   </div>
 
-  <!-- Upload Note Modal -->
+  <!-- Admin Upload Note / Past Paper Modal -->
   <div class="modal-backdrop" id="upload-modal">
     <form class="modal-box" id="upload-note-form">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 class="card-title" data-i18n="uploadModalTitle">Upload Note to Club Drive</h3>
+        <h3 class="card-title" data-i18n="uploadModalTitle">Upload to Obsidian Drive Vault</h3>
         <button type="button" class="btn btn-glass btn-sm" id="close-upload-modal">✕</button>
       </div>
       <div class="form-group">
-        <label data-i18n="noteTitleLabel">Note Title</label>
+        <label data-i18n="noteTargetFolderLabel">Target Drive Folder</label>
+        <select class="select" name="targetFolder">
+          <option value="NOTES" data-i18n="folderNotesOption">03_Notes (Lecture &amp; Student Notes)</option>
+          <option value="PAST_PAPERS" data-i18n="folderPastPapersOption">05_Past_Year_Papers (Past Year Exams)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="noteSubfolderLabel">Subfolder Name</label>
+        <input class="input" name="subfolderName" placeholder="e.g. Year 2 - Balaghah &amp; Sastera or 2025_2026" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="noteTitleLabel">Note / Paper Title</label>
         <input class="input" name="title" required placeholder="e.g. Balaghah Chapter 3 Summary" />
       </div>
       <div class="form-group">
         <label data-i18n="noteCategoryLabel">Category</label>
         <select class="select" name="category">
-          <option value="student">Student Notes</option>
           <option value="lecture">Lecture Notes</option>
+          <option value="student">Student Notes</option>
+          <option value="past_paper">Past Year Paper</option>
         </select>
       </div>
-      <div class="form-group">
-        <label data-i18n="noteSubjectLabel">Subject / Course</label>
-        <input class="input" name="subject" required placeholder="e.g. ARB 2102" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+        <div class="form-group">
+          <label data-i18n="noteSubjectLabel">Subject / Course</label>
+          <input class="input" name="subject" required placeholder="e.g. BAL1043" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="noteSemesterLabel">Semester</label>
+          <input class="input" name="semester" required placeholder="e.g. Sem 2" />
+        </div>
       </div>
-      <div class="form-group">
-        <label data-i18n="noteSemesterLabel">Semester</label>
-        <input class="input" name="semester" required placeholder="e.g. Sem 2" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+        <div class="form-group">
+          <label data-i18n="noteBatchLabel">Batch (Optional)</label>
+          <select class="select" name="batch">
+            <option value="">All / General</option>
+            <option value="Mansoura">Mansoura</option>
+            <option value="Qaysar">Qaysar</option>
+            <option value="Adraa">Adraa</option>
+            <option value="Ihtiyat">Ihtiyat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="noteTagsLabel">Tags (comma-separated)</label>
+          <input class="input" name="tags" placeholder="e.g. balaghah, bayan, past-paper" />
+        </div>
       </div>
       <div class="form-group">
         <label data-i18n="noteFileLabel">PDF / Document File (or Drive Link)</label>
-        <input class="input" type="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg" />
+        <input class="input" type="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.md,.txt,.png,.jpg" />
         <input class="input" name="external_url" placeholder="Or paste Google Drive share URL (optional)" />
       </div>
-      <button class="btn btn-primary" type="submit" data-i18n="submitNoteBtn">Upload to Drive</button>
+      <button class="btn btn-primary" type="submit" data-i18n="submitNoteBtn">Upload to Vault</button>
     </form>
   </div>
+
+  <!-- Supabase & Role Login Modal -->
+  <div class="modal-backdrop" id="auth-modal" aria-hidden="true">
+    <div class="modal-box auth-modal-box" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+        <div>
+          <h3 class="card-title" id="auth-modal-title" data-i18n="authModalTitle">NSI Portal Sign In</h3>
+          <p class="card-desc" style="font-size:0.8rem;" data-i18n="authModalSub">Choose your role to sign in, register, or preview permissions.</p>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm" id="close-auth-modal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="auth-role-tabs" role="tablist" aria-label="Account Role">
+        <button type="button" class="auth-role-tab active" data-auth-role="student">Student</button>
+        <button type="button" class="auth-role-tab" data-auth-role="lecturer">Lecturer</button>
+        <button type="button" class="auth-role-tab" data-auth-role="admin">Admin</button>
+      </div>
+
+      <div class="auth-mode-tabs tabs" role="tablist" aria-label="Auth Mode">
+        <button type="button" class="tab-btn auth-mode-tab active" data-auth-mode="signin">Sign In</button>
+        <button type="button" class="tab-btn auth-mode-tab" data-auth-mode="signup">Sign Up</button>
+      </div>
+
+      <div class="auth-feedback hidden" id="auth-feedback" role="status"></div>
+
+      <form id="auth-form" style="display:flex;flex-direction:column;gap:0.85rem;">
+        <div id="auth-signup-fields" class="hidden" style="display:flex;flex-direction:column;gap:0.85rem;">
+          <div class="form-group">
+            <label data-i18n="authFullNameLabel">Full Name</label>
+            <input class="input" type="text" name="full_name" placeholder="e.g. Nur Aisyah binti Zulkifli" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="authBatchLabel">Cohort Batch</label>
+            <select class="select" name="batch">
+              <option value="">Select Batch (if Student)</option>
+              <option value="Mansoura">Mansoura (المنصورة)</option>
+              <option value="Qaysar">Qaysar (قيصر)</option>
+              <option value="Adraa">Adraa (عذراء)</option>
+              <option value="Ihtiyat">Ihtiyat (احتياط)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="authEmailLabel">Email Address</label>
+          <input class="input" type="email" name="email" required placeholder="name@usim.edu.my or gmail.com" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="authPasswordLabel">Password</label>
+          <input class="input" type="password" name="password" required placeholder="••••••••" />
+        </div>
+
+        <button class="btn btn-primary" type="submit">Sign In</button>
+      </form>
+
+      <div class="auth-divider"><span data-i18n="authOrDivider">or</span></div>
+
+      <button type="button" class="btn btn-glass" id="auth-google-btn" style="width:100%;">Continue with Google</button>
+
+      <div id="auth-demo-quick" class="auth-demo-quick">
+        <div class="auth-demo-quick-label" data-i18n="authQuickPreviewLabel">Quick Preview Switch (No Backend Required)</div>
+        <div class="auth-quick-row">
+          <button type="button" class="demo-role-btn" data-quick-role="student">Student Preview</button>
+          <button type="button" class="demo-role-btn" data-quick-role="lecturer">Lecturer Preview</button>
+          <button type="button" class="demo-role-btn" data-quick-role="admin">Admin Preview</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shaq / شاق Floating Academic Assistant -->
+  <div id="shaq-bot-root"></div>
 
   <div class="toast" id="toast"></div>
 

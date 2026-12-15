@@ -1,7 +1,8 @@
 /**
  * NSI Configuration
- * Replace GOOGLE_CLIENT_ID & APPS_SCRIPT_URL after following SETUP_GUIDE.md.
- * Until configured, the site runs in Interactive Demo Mode so you can preview everything.
+ * Replace GOOGLE_CLIENT_ID, APPS_SCRIPT_URL, SUPABASE_URL & SUPABASE_ANON_KEY
+ * after following SETUP_GUIDE.md.
+ * Until configured, the site runs in Interactive Preview Mode so you can preview everything.
  */
 export const CONFIG = {
   CLUB_NAME_EN: 'Nadi Sastera Islam',
@@ -9,13 +10,21 @@ export const CONFIG = {
   CLUB_ACRONYM: 'NSI',
   DRIVE_ROOT_FOLDER_ID: '1ISmP-asO0Od14r2rWIyOcvjbw26L59tL',
   DRIVE_ROOT_URL: 'https://drive.google.com/drive/folders/1ISmP-asO0Od14r2rWIyOcvjbw26L59tL?usp=sharing',
+  FPBU_LECTURERS_URL: 'https://fpbu.usim.edu.my/arabic-language-and-islamic-literature/',
 
   // Paste your Google OAuth 2.0 Web Client ID here:
   GOOGLE_CLIENT_ID: '',
 
   // Paste your deployed Google Apps Script Web App URL here:
   APPS_SCRIPT_URL: '',
+
+  // Paste your Supabase Project URL and Anon Key here:
+  SUPABASE_URL: '',
+  SUPABASE_ANON_KEY: '',
 };
 
 export const isConfigured = () =>
   Boolean(CONFIG.GOOGLE_CLIENT_ID && CONFIG.APPS_SCRIPT_URL);
+
+export const isSupabaseConfigured = () =>
+  Boolean(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);

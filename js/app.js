@@ -1,8 +1,16 @@
-import { isConfigured } from './config.js';
+import { isConfigured, isSupabaseConfigured } from './config.js';
 import { TRANSLATIONS } from './i18n.js';
 import { initWebGLScene } from './webgl-scene.js';
 import { initGoogleAuth, getSavedSession, saveSession, clearSession, decodeJwtPayload } from './auth.js';
 import { api } from './api.js';
+import { authService, demographicsService } from './supabase-client.js';
+import { initAuthUI, openAuthModal, renderAuthStatus } from './modules/auth-ui.js';
+import { renderLecturers } from './modules/lecturers-ui.js';
+import { renderDemographics } from './modules/demographics-ui.js';
+import { renderCreditCalculator, renderExamSchedule } from './modules/credit-exam-ui.js';
+import { renderVault } from './modules/vault-ui.js';
+import { renderChat } from './modules/chat-ui.js';
+import { initShaqBot, syncShaqBotLanguage } from './modules/shaq-bot.js';
 
 const state = {
   lang: 'en',
@@ -11,7 +19,6 @@ const state = {
   user: null,
   selectedBatch: 'all',
   programsTab: 'active',
-  notesTab: 'all',
   studentSearch: '',
   epanduanBatch: 'all',
   epanduanSem: 'all',
@@ -26,6 +33,8 @@ const state = {
     storage: { usedBytes: 0, maxBytes: 50 * 1024 * 1024 * 1024 },
   },
 };
+
+let loadDataSeq = 0;
 
 function esc(str) {
   return String(str ?? '')
@@ -47,6 +56,48 @@ function showToast(msg) {
   setTimeout(() => el.classList.remove('show'), 3200);
 }
 
+function syncUserRoleWithApi(user) {
+  if (!isConfigured()) {
+    if (user) {
+      api.setDemoRole(user.role, user.status);
+    } else {
+      api.setDemoRole('student', 'student');
+    }
+  }
+}
+
+function syncDemographicsToCohortSummary(rows) {
+  if (!Array.isArray(rows) || !rows.length || !Array.isArray(state.data.cohortSummary)) return;
+  const totalsByBatch = new Map(
+    rows.map((r) => [r.batch, (Number(r.male) || 0) + (Number(r.female) || 0)])
+  );
+  state.data.cohortSummary = state.data.cohortSummary.map((c) => {
+    const total = totalsByBatch.get(c.batch);
+    return typeof total === 'number' && total > 0 ? { ...c, count: total } : c;
+  });
+}
+
+const ctx = {
+  state,
+  t,
+  esc,
+  showToast,
+  openLoginModal: (role = 'student') => openAuthModal(role),
+  onDataChanged: async (detail) => {
+    if (detail && 'user' in detail) {
+      syncUserRoleWithApi(state.user);
+      await loadAllData();
+      return;
+    }
+    if (detail?.demographics) {
+      syncDemographicsToCohortSummary(detail.demographics);
+      renderStats();
+      renderBatches();
+      renderStudents();
+    }
+  },
+};
+
 function updateThemeToggleLabel() {
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
@@ -59,12 +110,18 @@ function applyTheme(theme) {
   localStorage.setItem('nsi_theme_v1', state.theme);
   updateThemeToggleLabel();
   window.dispatchEvent(new CustomEvent('nsi-theme-change', { detail: { theme: state.theme } }));
+  if (document.getElementById('batch-demographics-root')) {
+    renderDemographics(ctx);
+  }
+  if (document.getElementById('vault-graph-canvas')) {
+    renderVault(ctx);
+  }
 }
 
 function applyLanguage(lang) {
-  state.lang = lang;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  state.lang = lang === 'ar' ? 'ar' : 'en';
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (key) el.textContent = t(key);
@@ -73,14 +130,30 @@ function applyLanguage(lang) {
   const searchInput = document.getElementById('student-search-input');
   if (searchInput) searchInput.placeholder = t('searchStudentPlaceholder');
   renderAll();
+  syncShaqBotLanguage(ctx);
+}
+
+function syncDemoRibbonButtons() {
+  const ribbon = document.getElementById('demo-ribbon');
+  if (!ribbon) return;
+  const userRole = state.user?.role || '';
+  ribbon.querySelectorAll('[data-demo-role]').forEach((btn) => {
+    const btnRole = btn.getAttribute('data-demo-role');
+    btn.classList.toggle('active', Boolean(state.user) && btnRole === userRole);
+  });
 }
 
 function renderStats() {
   const { cohortSummary, programs, notes, magazines } = state.data;
-  document.getElementById('stat-cohorts').textContent = cohortSummary.length;
-  document.getElementById('stat-programs').textContent = programs.length;
-  document.getElementById('stat-notes').textContent = notes.length;
-  document.getElementById('stat-magazines').textContent = magazines.length;
+  const cohortsEl = document.getElementById('stat-cohorts');
+  const programsEl = document.getElementById('stat-programs');
+  const notesEl = document.getElementById('stat-notes');
+  const magazinesEl = document.getElementById('stat-magazines');
+
+  if (cohortsEl) cohortsEl.textContent = cohortSummary.length;
+  if (programsEl) programsEl.textContent = programs.length;
+  if (notesEl) notesEl.textContent = notes.length;
+  if (magazinesEl) magazinesEl.textContent = magazines.length;
 }
 
 function renderBatches() {
@@ -120,7 +193,11 @@ function renderBatches() {
       const batch = card.getAttribute('data-select-batch');
       state.selectedBatch = state.selectedBatch === batch ? 'all' : batch;
       state.epanduanBatch = state.selectedBatch;
-      showToast(state.selectedBatch === 'all' ? 'Showing all batches' : `Filtered to ${state.selectedBatch}`);
+      showToast(
+        state.selectedBatch === 'all'
+          ? t('showingAllBatches')
+          : `${t('filteredToBatch')} ${state.selectedBatch}`
+      );
       renderAll();
     });
   });
@@ -128,9 +205,10 @@ function renderBatches() {
 
 function renderPrograms() {
   const grid = document.getElementById('programs-grid');
+  if (!grid) return;
   const items = state.data.programs.filter((p) => p.status === state.programsTab);
   if (!items.length) {
-    grid.innerHTML = `<div class="glass-card"><p class="card-desc">No programs in this category yet.</p></div>`;
+    grid.innerHTML = `<div class="glass-card"><p class="card-desc">${esc(t('noProgramsYet'))}</p></div>`;
     return;
   }
   grid.innerHTML = items
@@ -159,19 +237,24 @@ function renderPrograms() {
 
 function renderStudents() {
   const summaryGrid = document.getElementById('cohort-summary-grid');
-  summaryGrid.innerHTML = state.data.cohortSummary
-    .map(
-      (c) => `
-      <div class="stat-card">
-        <div class="stat-num">${esc(c.count)}</div>
-        <div class="stat-label">${esc(c.batch)}</div>
-      </div>`
-    )
-    .join('');
+  if (summaryGrid) {
+    summaryGrid.innerHTML = state.data.cohortSummary
+      .map(
+        (c) => `
+        <div class="stat-card">
+          <div class="stat-num">${esc(c.count)}</div>
+          <div class="stat-label">${esc(c.batch)}</div>
+        </div>`
+      )
+      .join('');
+  }
 
   const area = document.getElementById('students-protected-area');
+  if (!area) return;
   const user = state.user;
-  const isApproved = user && (user.role === 'admin' || user.status === 'approved');
+  const isApproved =
+    user &&
+    (user.role === 'admin' || user.role === 'lecturer' || user.status === 'approved');
 
   if (!isApproved) {
     const isPending = user?.status === 'pending';
@@ -180,14 +263,23 @@ function renderStudents() {
         <span class="badge badge-gold">PROTECTED REGISTRY</span>
         <h3 class="card-title">${isPending ? t('pendingTitle') : t('lockedTitle')}</h3>
         <p class="card-desc" style="max-width:520px;">${isPending ? t('pendingDesc') : t('lockedDesc')}</p>
-        ${!isPending ? `<button class="btn btn-primary btn-sm" id="request-access-btn">${t('requestAccessBtn')}</button>` : ''}
+        ${
+          !user
+            ? `<button type="button" class="btn btn-primary btn-sm" id="students-open-login-btn">${t('portalLoginBtn')}</button>`
+            : !isPending
+              ? `<button type="button" class="btn btn-primary btn-sm" id="request-access-btn">${t('requestAccessBtn')}</button>`
+              : ''
+        }
       </div>
     `;
+    document.getElementById('students-open-login-btn')?.addEventListener('click', () => {
+      openAuthModal('student');
+    });
     document.getElementById('request-access-btn')?.addEventListener('click', async () => {
       try {
         const res = await api.requestMemberAccess(state.idToken);
-        state.user = res.user;
-        showToast('Access request sent to NSI Admin!');
+        state.user = { ...state.user, ...res.user };
+        showToast(t('studentAccessSent'));
         renderAll();
       } catch (err) {
         showToast(err.message);
@@ -245,6 +337,9 @@ function renderStudents() {
 function renderEpanduan() {
   const batchSelect = document.getElementById('epanduan-batch-filter');
   const semSelect = document.getElementById('epanduan-sem-filter');
+  const grid = document.getElementById('epanduan-grid');
+  if (!batchSelect || !semSelect || !grid) return;
+
   const batches = ['all', ...new Set(state.data.epanduan.map((x) => x.batch))];
   const sems = ['all', ...new Set(state.data.epanduan.map((x) => x.semester))];
 
@@ -261,7 +356,7 @@ function renderEpanduan() {
       (state.epanduanSem === 'all' || item.semester === state.epanduanSem)
   );
 
-  document.getElementById('epanduan-grid').innerHTML = items
+  grid.innerHTML = items
     .map((item) => {
       const title = state.lang === 'ar' && item.title_ar ? item.title_ar : item.title_en;
       return `
@@ -283,35 +378,13 @@ function renderEpanduan() {
     .join('');
 }
 
-function renderNotes() {
-  const items = state.data.notes.filter((n) => state.notesTab === 'all' || n.category === state.notesTab);
-  document.getElementById('notes-grid').innerHTML = items
-    .map(
-      (n) => `
-      <article class="glass-card">
-        <div>
-          <div class="card-meta">
-            <span>${esc(n.subject)} · ${esc(n.semester)}</span>
-            <span class="badge ${n.category === 'lecture' ? 'badge-active' : 'badge-gold'}">${esc(n.category)}</span>
-          </div>
-          <h3 class="card-title" style="margin-top:0.75rem;">${esc(n.title)}</h3>
-          <p class="card-desc" style="margin-top:0.5rem;">${t('uploadedBy')}: ${esc(n.uploaded_by_name)} (${esc(n.uploaded_by_email)})</p>
-        </div>
-        <div class="card-meta">
-          <span>${esc(n.uploaded_at)}</span>
-          <a href="${esc(n.drive_url || '#')}" target="_blank" rel="noopener" class="btn btn-glass btn-sm">Open PDF ↗</a>
-        </div>
-      </article>
-    `
-    )
-    .join('');
-}
-
 function renderMagazines() {
+  const grid = document.getElementById('magazines-grid');
+  if (!grid) return;
   const items = state.data.magazines.filter(
     (m) => state.selectedBatch === 'all' || m.batch === state.selectedBatch
   );
-  document.getElementById('magazines-grid').innerHTML = items
+  grid.innerHTML = items
     .map((m) => {
       const title = state.lang === 'ar' && m.title_ar ? m.title_ar : m.title_en;
       return `
@@ -338,8 +411,8 @@ function renderAdmin() {
   const adminNav = document.getElementById('nav-admin-link');
   const isAdmin = state.user?.role === 'admin';
 
-  adminSection.classList.toggle('hidden', !isAdmin);
-  adminNav.classList.toggle('hidden', !isAdmin);
+  adminSection?.classList.toggle('hidden', !isAdmin);
+  adminNav?.classList.toggle('hidden', !isAdmin);
 
   if (!isAdmin) return;
 
@@ -351,6 +424,7 @@ function renderAdmin() {
   }
 
   const list = document.getElementById('admin-users-list');
+  if (!list) return;
   list.innerHTML = state.data.adminUsers
     .map(
       (u) => `
@@ -360,7 +434,7 @@ function renderAdmin() {
           <div style="font-size:0.75rem;color:var(--text-secondary);font-family:var(--font-mono);">${esc(u.email)} · ${esc(u.role)} (${esc(u.status)})</div>
         </div>
         <div style="display:flex;gap:0.4rem;">
-          ${u.status !== 'approved' ? `<button class="btn btn-primary btn-sm" data-approve-email="${esc(u.email)}">${t('approveBtn')}</button>` : ''}
+          ${u.status !== 'approved' ? `<button type="button" class="btn btn-primary btn-sm" data-approve-email="${esc(u.email)}">${t('approveBtn')}</button>` : ''}
         </div>
       </div>`
     )
@@ -377,45 +451,61 @@ function renderAdmin() {
 }
 
 function renderAuthUI() {
-  const userPill = document.getElementById('user-pill');
-  const badge = document.getElementById('user-badge');
-  const signInBox = document.getElementById('google-signin-container');
-
-  if (state.user) {
-    userPill.classList.remove('hidden');
-    signInBox.classList.add('hidden');
-    badge.textContent = `${state.user.name} · ${state.user.role.toUpperCase()}`;
-  } else {
-    userPill.classList.add('hidden');
-    signInBox.classList.remove('hidden');
-  }
+  renderAuthStatus(ctx);
+  const isAdmin = state.user?.role === 'admin';
+  document.getElementById('sidebar-upload-btn')?.classList.toggle('hidden', !isAdmin);
+  syncDemoRibbonButtons();
 }
 
 function renderAll() {
   renderAuthUI();
   renderStats();
   renderBatches();
+  renderDemographics(ctx);
+  renderLecturers(ctx);
   renderPrograms();
   renderStudents();
+  renderCreditCalculator(ctx);
   renderEpanduan();
-  renderNotes();
+  renderExamSchedule(ctx);
+  renderVault(ctx);
+  renderChat(ctx);
   renderMagazines();
   renderAdmin();
+  window.ScrollTrigger?.refresh?.();
 }
 
 async function loadAllData() {
+  const seq = ++loadDataSeq;
   try {
-    const pub = await api.getPublicData(state.idToken);
-    state.user = pub.user || state.user;
+    syncUserRoleWithApi(state.user);
+
+    const [pub, demoRows] = await Promise.all([
+      api.getPublicData(state.idToken),
+      demographicsService.fetchDemographics().catch(() => null),
+    ]);
+    if (seq !== loadDataSeq) return;
+
+    if (isConfigured() && pub.user) {
+      state.user = pub.user;
+    }
     state.data.programs = pub.programs || [];
     state.data.epanduan = pub.epanduan || [];
     state.data.notes = pub.notes || [];
     state.data.magazines = pub.magazines || [];
     state.data.cohortSummary = pub.cohortSummary || [];
     if (pub.storage) state.data.storage = pub.storage;
+    if (demoRows) syncDemographicsToCohortSummary(demoRows);
 
-    if (state.user && (state.user.role === 'admin' || state.user.status === 'approved')) {
+    const canViewStudents =
+      state.user &&
+      (state.user.role === 'admin' ||
+        state.user.role === 'lecturer' ||
+        state.user.status === 'approved');
+
+    if (canViewStudents) {
       const st = await api.getStudents(state.idToken);
+      if (seq !== loadDataSeq) return;
       state.data.students = st.students || [];
     } else {
       state.data.students = [];
@@ -423,8 +513,12 @@ async function loadAllData() {
 
     if (state.user?.role === 'admin') {
       const adm = await api.getAdminUsers(state.idToken);
+      if (seq !== loadDataSeq) return;
       state.data.adminUsers = adm.users || [];
+    } else {
+      state.data.adminUsers = [];
     }
+
     renderAll();
   } catch (err) {
     showToast(err.message);
@@ -459,7 +553,7 @@ function wireEvents() {
     setTimeout(() => ripple.remove(), 680);
   });
 
-  // 3D Interactive Hero Tilt (Nexa-inspired)
+  // 3D Interactive Hero Tilt
   const heroCard = document.getElementById('hero-interactive-card');
   if (heroCard) {
     heroCard.addEventListener('pointermove', (e) => {
@@ -492,7 +586,6 @@ function wireEvents() {
     }
   };
 
-  // Start shrunk on mobile (showing logo + directory icons), or restore desktop preference
   const initialCollapsed = window.innerWidth <= 960
     ? true
     : localStorage.getItem('nsi_sidebar_collapsed_v1') === '1';
@@ -520,7 +613,11 @@ function wireEvents() {
       const batch = btn.getAttribute('data-nav-batch');
       state.selectedBatch = state.selectedBatch === batch ? 'all' : batch;
       state.epanduanBatch = state.selectedBatch;
-      showToast(state.selectedBatch === 'all' ? 'Showing all batches' : `Filtered to ${state.selectedBatch}`);
+      showToast(
+        state.selectedBatch === 'all'
+          ? t('showingAllBatches')
+          : `${t('filteredToBatch')} ${state.selectedBatch}`
+      );
       renderAll();
       document.getElementById('batches')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (window.innerWidth <= 960) setSidebarCollapsed(true);
@@ -534,7 +631,7 @@ function wireEvents() {
     renderAll();
   });
 
-  // Sidebar quick upload button
+  // Sidebar quick upload button (Admin only)
   document.getElementById('sidebar-upload-btn')?.addEventListener('click', () => {
     document.getElementById('open-upload-modal')?.click();
   });
@@ -559,16 +656,6 @@ function wireEvents() {
     });
   });
 
-  // Notes tabs
-  document.querySelectorAll('[data-notes-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-notes-tab]').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.notesTab = btn.getAttribute('data-notes-tab');
-      renderNotes();
-    });
-  });
-
   // ePanduan filters
   document.getElementById('epanduan-batch-filter')?.addEventListener('change', (e) => {
     state.epanduanBatch = e.target.value;
@@ -579,66 +666,107 @@ function wireEvents() {
     renderEpanduan();
   });
 
-  // Upload Note Modal
+  // Admin-only Upload Note / Past Paper Modal
   const modal = document.getElementById('upload-modal');
   document.getElementById('open-upload-modal')?.addEventListener('click', () => {
-    if (!state.user) {
-      showToast('Please sign in with Google first to upload notes.');
+    if (state.user?.role !== 'admin') {
+      showToast(t('adminOnlyUploadErr'));
       return;
     }
-    modal.classList.add('open');
+    modal?.classList.add('open');
   });
-  document.getElementById('close-upload-modal')?.addEventListener('click', () => modal.classList.remove('open'));
+  document.getElementById('close-upload-modal')?.addEventListener('click', () => modal?.classList.remove('open'));
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
 
   document.getElementById('upload-note-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const fd = new FormData(e.target);
-    const file = fd.get('file');
-    const payload = {
-      title: fd.get('title'),
-      category: fd.get('category'),
-      subject: fd.get('subject'),
-      semester: fd.get('semester'),
-      external_url: fd.get('external_url'),
-    };
-    if (file && file.size > 0) {
-      payload.fileName = file.name;
-      payload.mimeType = file.type;
-      payload.fileBase64 = await fileToBase64(file);
+    if (state.user?.role !== 'admin') {
+      showToast(t('adminOnlyUploadErr'));
+      return;
     }
-    await api.uploadNote(state.idToken, payload);
-    modal.classList.remove('open');
-    e.target.reset();
-    showToast('Note uploaded to Club Drive!');
-    await loadAllData();
+    const submitBtn = e.target.querySelector('[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const fd = new FormData(e.target);
+      const file = fd.get('file');
+      const targetFolder = String(fd.get('targetFolder') || 'NOTES');
+      const payload = {
+        targetFolder,
+        subfolderName: String(fd.get('subfolderName') || '').trim(),
+        title: String(fd.get('title') || '').trim(),
+        category: String(
+          fd.get('category') || (targetFolder === 'PAST_PAPERS' ? 'past_paper' : 'lecture')
+        ),
+        subject: String(fd.get('subject') || '').trim(),
+        semester: String(fd.get('semester') || '').trim(),
+        batch: String(fd.get('batch') || '').trim(),
+        tags: String(fd.get('tags') || '').trim(),
+        external_url: String(fd.get('external_url') || '').trim(),
+      };
+      if (file && file.size > 0) {
+        payload.fileName = file.name;
+        payload.mimeType = file.type;
+        payload.fileBase64 = await fileToBase64(file);
+      }
+      await api.uploadVaultFile(state.idToken, payload);
+      modal?.classList.remove('open');
+      e.target.reset();
+      showToast(t('uploadSuccessMsg'));
+      await loadAllData();
+    } catch (err) {
+      showToast(err?.message || 'Upload failed.');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   // Admin publish program
   document.getElementById('admin-program-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const fd = new FormData(e.target);
-    await api.addProgram(state.idToken, Object.fromEntries(fd.entries()));
-    e.target.reset();
-    showToast('Program published!');
-    await loadAllData();
+    if (state.user?.role !== 'admin') {
+      showToast('Admin access required.');
+      return;
+    }
+    try {
+      const fd = new FormData(e.target);
+      await api.addProgram(state.idToken, Object.fromEntries(fd.entries()));
+      e.target.reset();
+      showToast(t('programPublished'));
+      await loadAllData();
+    } catch (err) {
+      showToast(err?.message || 'Failed to publish program.');
+    }
   });
 
   // Sign out
-  document.getElementById('signout-btn')?.addEventListener('click', () => {
+  document.getElementById('signout-btn')?.addEventListener('click', async () => {
+    try {
+      await authService.signOut();
+    } catch (err) {
+      showToast(err?.message || 'Sign out failed.');
+    }
     clearSession();
     state.idToken = '';
     state.user = null;
-    renderAll();
+    syncUserRoleWithApi(null);
+    renderAuthUI();
+    await loadAllData();
   });
 
-  // Demo role switcher
-  if (!isConfigured()) {
+  // Demo role switcher (Preview Mode when neither GAS nor Supabase is configured)
+  if (!isConfigured() && !isSupabaseConfigured()) {
     document.getElementById('demo-ribbon')?.classList.remove('hidden');
     document.querySelectorAll('[data-demo-role]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-demo-role]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        api.setDemoRole(btn.getAttribute('data-demo-role'), btn.getAttribute('data-demo-status'));
+        const role = btn.getAttribute('data-demo-role') || 'student';
+        const status = btn.getAttribute('data-demo-status') || 'approved';
+        const user = authService.setDemoAccount(role, status);
+        state.user = user;
+        syncUserRoleWithApi(user);
+        renderAuthUI();
         loadAllData();
       });
     });
@@ -649,18 +777,37 @@ async function bootstrap() {
   applyTheme(state.theme);
   initWebGLScene(document.getElementById('webgl-canvas'));
   wireEvents();
+  initAuthUI(ctx);
+  initShaqBot(ctx);
 
-  const saved = getSavedSession();
-  if (saved?.idToken) {
-    state.idToken = saved.idToken;
-    state.user = decodeJwtPayload(saved.idToken);
+  try {
+    const sessionUser = await authService.getSession();
+    if (sessionUser) {
+      state.user = sessionUser;
+      syncUserRoleWithApi(sessionUser);
+    }
+  } catch {
+    // Continue gracefully if session check fails
   }
 
-  initGoogleAuth(async (credential) => {
-    state.idToken = credential;
-    saveSession({ idToken: credential });
-    await loadAllData();
-  });
+  if (isConfigured()) {
+    const saved = getSavedSession();
+    if (saved?.idToken) {
+      state.idToken = saved.idToken;
+      if (!state.user) {
+        state.user = decodeJwtPayload(saved.idToken);
+      }
+    }
+
+    initGoogleAuth(async (credential) => {
+      state.idToken = credential;
+      saveSession({ idToken: credential });
+      if (!isSupabaseConfigured()) {
+        state.user = decodeJwtPayload(credential);
+      }
+      await loadAllData();
+    });
+  }
 
   await loadAllData();
   initAnimations();
@@ -711,17 +858,17 @@ function initAnimations() {
   )
     .from(
       '.topbar',
-      { y: -20, opacity: 0, duration: 0.55, ease: 'power3.out' },
+      { y: -20, opacity: 0, duration: 0.55, ease: 'power3.out', clearProps: 'opacity,transform' },
       '-=0.45'
     )
     .from(
       '.hero-dashboard > div',
-      { y: 28, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' },
+      { y: 28, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', clearProps: 'opacity,transform' },
       '-=0.4'
     )
     .from(
       '.stats-grid .stat-card',
-      { y: 20, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out' },
+      { y: 20, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out', clearProps: 'opacity,transform' },
       '-=0.45'
     );
 
@@ -731,13 +878,16 @@ function initAnimations() {
       opacity: 0,
       duration: 0.75,
       ease: 'power2.out',
+      clearProps: 'opacity,transform',
       scrollTrigger: {
         trigger: sec,
-        start: 'top 86%',
+        start: 'top 90%',
         once: true,
       },
     });
   });
+
+  window.ScrollTrigger?.refresh?.();
 }
 
 bootstrap();
