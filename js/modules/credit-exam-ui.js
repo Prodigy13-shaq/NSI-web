@@ -3,7 +3,7 @@ import { EXAM_SESSION, EXAMS_BY_BATCH } from '../data/exams.js';
 
 const STORAGE_KEY = 'nsi_credits_v1';
 const TOTAL_REQUIRED_CREDITS = 126;
-const ROMAN_SEMESTERS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+const SEMESTER_NUMBERS = ['1', '2', '3', '4', '5', '6', '7', '8'];
 
 const CALC_BATCHES = [
   { batch: 'Ihtiyat', en: 'Ihtiyat', ar: 'احتياط', yearEn: 'Tahun 1', yearAr: 'السنة ١' },
@@ -33,8 +33,8 @@ const COPY = {
     examSearchPlaceholder: 'Search exam subject or course code...',
     noExams: 'No matching examination entries found.',
     noteLabel: 'Note',
-    toastYear1: 'Marked Year 1 (Sem I–II) courses',
-    toastYear12: 'Marked Year 1–2 (Sem I–IV) courses',
+    toastYear1: 'Marked Year 1 (Sem 1–2) courses',
+    toastYear12: 'Marked Year 1–2 (Sem 1–4) courses',
     toastAll: 'Marked all 126 required credits',
     toastReset: 'Cleared credit selections for this intake',
   },
@@ -58,8 +58,8 @@ const COPY = {
     examSearchPlaceholder: 'ابحث باسم المادة أو رمز المقرر...',
     noExams: 'لا توجد اختبارات مطابقة للبحث الحالي.',
     noteLabel: 'ملاحظة',
-    toastYear1: 'تم تحديد مقررات السنة الأولى (الفصل ١–٢)',
-    toastYear12: 'تم تحديد مقررات السنتين ١–٢ (الفصل ١–٤)',
+    toastYear1: 'تم تحديد مقررات السنة الأولى (الفصل 1–2)',
+    toastYear12: 'تم تحديد مقررات السنتين 1–2 (الفصل 1–4)',
     toastAll: 'تم تحديد جميع الساعات المطلوبة (١٢٦)',
     toastReset: 'تم مسح اختيارات هذه الدفعة',
   },
@@ -125,7 +125,7 @@ function normalizeSemesters(intakeData) {
   if (Array.isArray(intakeData)) {
     return intakeData.slice(0, 8).map((semObj, idx) => ({
       index: idx,
-      roman: semObj.roman || ROMAN_SEMESTERS[idx] || String(idx + 1),
+      semNumber: String(semObj.sem || idx + 1),
       courses: Array.isArray(semObj.courses) ? semObj.courses : Array.isArray(semObj) ? semObj : [],
     }));
   }
@@ -133,21 +133,21 @@ function normalizeSemesters(intakeData) {
   if (Array.isArray(intakeData.semesters)) {
     return intakeData.semesters.slice(0, 8).map((semObj, idx) => ({
       index: idx,
-      roman: semObj.roman || ROMAN_SEMESTERS[idx] || String(idx + 1),
+      semNumber: String(semObj.sem || idx + 1),
       courses: Array.isArray(semObj.courses) ? semObj.courses : [],
     }));
   }
 
-  return ROMAN_SEMESTERS.map((roman, idx) => {
+  return SEMESTER_NUMBERS.map((semNumber, idx) => {
     const courses =
       intakeData[idx + 1] ||
-      intakeData[`Sem ${roman}`] ||
+      intakeData[`Sem ${semNumber}`] ||
       intakeData[`sem${idx + 1}`] ||
-      intakeData[roman] ||
+      intakeData[semNumber] ||
       [];
     return {
       index: idx,
-      roman,
+      semNumber,
       courses: Array.isArray(courses) ? courses : [],
     };
   });
@@ -306,7 +306,7 @@ export function renderCreditCalculator(ctx) {
               <section class="semester-glass-box" data-semester-index="${sem.index}">
                 <div class="semester-box-header">
                   <div>
-                    <span class="semester-roman-tag">${esc(copy.semPrefix)} ${esc(sem.roman)}</span>
+                    <span class="semester-roman-tag">${esc(copy.semPrefix)} ${esc(sem.semNumber)}</span>
                   </div>
                   <span class="badge badge-gold" data-sem-stats="${sem.index}">0 / ${semTotal} ${esc(copy.crUnit)}</span>
                 </div>

@@ -1,7 +1,7 @@
 /**
  * USIM FPBU ePanduan Curriculum — STRICTLY ONLY:
  * Program Ijazah Sarjana Muda Bahasa Arab dan Kesusasteraan Islam dengan Kepujian
- * Total Credits: 126 (Sem I=19, II=17, III=16, IV=16, V=17, VI=17, VII=18, VIII=6)
+ * Total Credits: 126 (Sem 1=19, 2=17, 3=16, 4=16, 5=17, 6=17, 7=18, 8=6)
  * Category Breakdown: WU=18, WF+WP=75 (WF=32, WP=43), EP+ET=33 (EP=21, ET=12)
  */
 
@@ -56,14 +56,14 @@ function buildCurriculum({
     totalCredits: 126,
     breakdown: { WU: 18, WF: 32, WP: 43, EP: 21, ET: 12 },
     semesters: [
-      { sem: 1, roman: 'I', label_en: 'Semester I', label_ar: 'الفصل الأول', year: 1, totalCredits: 19, courses: sem1 },
-      { sem: 2, roman: 'II', label_en: 'Semester II', label_ar: 'الفصل الثاني', year: 1, totalCredits: 17, courses: sem2 },
-      { sem: 3, roman: 'III', label_en: 'Semester III', label_ar: 'الفصل الثالث', year: 2, totalCredits: 16, courses: sem3 },
-      { sem: 4, roman: 'IV', label_en: 'Semester IV', label_ar: 'الفصل الرابع', year: 2, totalCredits: 16, courses: sem4 },
-      { sem: 5, roman: 'V', label_en: 'Semester V', label_ar: 'الفصل الخامس', year: 3, totalCredits: 17, courses: sem5 },
-      { sem: 6, roman: 'VI', label_en: 'Semester VI', label_ar: 'الفصل السادس', year: 3, totalCredits: 17, courses: sem6 },
-      { sem: 7, roman: 'VII', label_en: 'Semester VII', label_ar: 'الفصل السابع', year: 4, totalCredits: 18, courses: sem7 },
-      { sem: 8, roman: 'VIII', label_en: 'Semester VIII', label_ar: 'الفصل الثامن', year: 4, totalCredits: 6, courses: sem8 },
+      { sem: 1, roman: '1', label_en: 'Semester 1', label_ar: 'الفصل 1', year: 1, totalCredits: 19, courses: sem1 },
+      { sem: 2, roman: '2', label_en: 'Semester 2', label_ar: 'الفصل 2', year: 1, totalCredits: 17, courses: sem2 },
+      { sem: 3, roman: '3', label_en: 'Semester 3', label_ar: 'الفصل 3', year: 2, totalCredits: 16, courses: sem3 },
+      { sem: 4, roman: '4', label_en: 'Semester 4', label_ar: 'الفصل 4', year: 2, totalCredits: 16, courses: sem4 },
+      { sem: 5, roman: '5', label_en: 'Semester 5', label_ar: 'الفصل 5', year: 3, totalCredits: 17, courses: sem5 },
+      { sem: 6, roman: '6', label_en: 'Semester 6', label_ar: 'الفصل 6', year: 3, totalCredits: 17, courses: sem6 },
+      { sem: 7, roman: '7', label_en: 'Semester 7', label_ar: 'الفصل 7', year: 4, totalCredits: 18, courses: sem7 },
+      { sem: 8, roman: '8', label_en: 'Semester 8', label_ar: 'الفصل 8', year: 4, totalCredits: 6, courses: sem8 },
     ],
   };
 }

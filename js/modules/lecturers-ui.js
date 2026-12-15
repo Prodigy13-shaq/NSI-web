@@ -142,6 +142,8 @@ function renderGridOnly(root, ctx) {
       const expertiseRaw = lang === 'ar' ? l.expertise_ar || l.expertise_en : l.expertise_en || l.expertise_ar;
       const expertiseTags = toTagList(expertiseRaw);
       const email = String(l.email || '').trim();
+      const phone = String(l.phone || '').trim();
+      const photo = String(l.photo || '').trim();
       const profileUrl = String(l.profile_url || 'https://fpbu.usim.edu.my/arabic-language-and-islamic-literature/').trim();
       const initials = l.initials || String(l.name || 'DR').slice(0, 2).toUpperCase();
       const accent = l.accent || '#6C63FF';
@@ -150,8 +152,13 @@ function renderGridOnly(root, ctx) {
         <article class="liquid-glass-card" data-lecturer-id="${esc(l.id || l.name)}" style="--mx:50%;--my:50%;--orb-accent:${esc(accent)};">
           <div class="liquid-glass-sheen" aria-hidden="true"></div>
           <div class="lecturer-card-top">
-            <div class="lecturer-avatar-orb" style="--orb-accent:${esc(accent)};">
-              <span>${esc(initials)}</span>
+            <div class="lecturer-avatar-orb ${photo ? 'has-photo' : ''}" style="--orb-accent:${esc(accent)};">
+              <span class="lecturer-avatar-fallback">${esc(initials)}</span>
+              ${
+                photo
+                  ? `<img class="lecturer-avatar-img" src="${esc(photo)}" alt="${esc(primaryName)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+                  : ''
+              }
             </div>
             <span class="badge lecturer-rank-badge rank-${esc(l.rank || 'lecturer')}">${esc(rankText)}</span>
           </div>
@@ -177,6 +184,11 @@ function renderGridOnly(root, ctx) {
                 ? `<a href="mailto:${esc(email)}" class="btn btn-glass btn-sm lecturer-email-link" title="${esc(copy.verifiedEmail)}">✉ ${esc(email)}</a>`
                 : ''
             }
+            ${
+              phone
+                ? `<span class="lecturer-phone-pill">☎ ${esc(phone)}</span>`
+                : ''
+            }
             <a href="${esc(profileUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm lecturer-directory-link">
               ${esc(copy.directoryCta)}
             </a>
@@ -185,6 +197,13 @@ function renderGridOnly(root, ctx) {
       `;
     })
     .join('');
+
+  grid.querySelectorAll('.lecturer-avatar-img').forEach((img) => {
+    img.addEventListener('error', () => {
+      img.closest('.lecturer-avatar-orb')?.classList.remove('has-photo');
+      img.remove();
+    });
+  });
 
   attachLiquidGlassHandlers(grid);
 }
