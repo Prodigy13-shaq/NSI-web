@@ -368,7 +368,11 @@ function renderReaderPane(file, index, ctx) {
   const previewUrl = file.drive_file_id
     ? `https://drive.google.com/file/d/${encodeURIComponent(file.drive_file_id)}/preview`
     : '';
-  const openUrl = file.drive_url || cachedDriveUrl || CONFIG.DRIVE_ROOT_URL;
+  const openUrl =
+    file.drive_url ||
+    (isPastPaper ? CONFIG.DRIVE_PAST_PAPERS_URL : '') ||
+    cachedDriveUrl ||
+    CONFIG.DRIVE_ROOT_URL;
   const displayTitle = (isAr && file.title_ar ? file.title_ar : file.title) || file.name;
 
   return `
@@ -850,6 +854,15 @@ function renderWorkspaceDOM(root, tree, index, ctx) {
             class="btn btn-glass btn-sm"
           >
             ${esc(isAr ? 'فتح Google Drive ↗' : 'Open Google Drive ↗')}
+          </a>
+
+          <a
+            href="${esc(CONFIG.DRIVE_PAST_PAPERS_URL || CONFIG.DRIVE_ROOT_URL)}"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-glass btn-sm"
+          >
+            ${esc(isAr ? 'أوراق السنوات السابقة ↗' : 'Past Year Drive ↗')}
           </a>
 
           ${

@@ -13,6 +13,7 @@
  */
 
 const ROOT_FOLDER_ID = '1ISmP-asO0Od14r2rWIyOcvjbw26L59tL';
+const PAST_PAPERS_FOLDER_ID = '1yd_l4qRLdZAdLRad04Pj8zuGdFSfly7n';
 const DB_SHEET_NAME = 'NSI_Database';
 const MAX_DRIVE_BYTES = 50 * 1024 * 1024 * 1024; // 50 GB hard cap for NSI backend folder
 
@@ -49,8 +50,9 @@ function setupNSIWorkspace() {
   const props = PropertiesService.getScriptProperties();
 
   Object.keys(SUBFOLDERS).forEach((key) => {
-    const folderName = SUBFOLDERS[key];
-    const folder = getOrCreateSubfolder_(root, folderName);
+    const folder = key === 'PAST_PAPERS'
+      ? getPastPapersFolder_(root)
+      : getOrCreateSubfolder_(root, SUBFOLDERS[key]);
     props.setProperty('FOLDER_' + key, folder.getId());
   });
 
@@ -79,6 +81,17 @@ function setupNSIWorkspace() {
 function getOrCreateSubfolder_(parent, name) {
   const iter = parent.getFoldersByName(name);
   return iter.hasNext() ? iter.next() : parent.createFolder(name);
+}
+
+function getPastPapersFolder_(root) {
+  if (PAST_PAPERS_FOLDER_ID) {
+    try {
+      return DriveApp.getFolderById(PAST_PAPERS_FOLDER_ID);
+    } catch (e) {
+      // Fallback to subfolder under ROOT_FOLDER_ID if inaccessible
+    }
+  }
+  return getOrCreateSubfolder_(root, SUBFOLDERS.PAST_PAPERS);
 }
 
 function getOrCreateDatabase_(root) {
@@ -374,18 +387,23 @@ function resolveTargetFolder_(folderKey, subfolderName) {
   let folderId = props.getProperty('FOLDER_' + folderKey);
   let baseFolder;
 
-  if (folderId) {
-    try {
-      baseFolder = DriveApp.getFolderById(folderId);
-    } catch (e) {
-      baseFolder = null;
+  if (folderKey === 'PAST_PAPERS') {
+    baseFolder = getPastPapersFolder_(root);
+    props.setProperty('FOLDER_PAST_PAPERS', baseFolder.getId());
+  } else {
+    if (folderId) {
+      try {
+        baseFolder = DriveApp.getFolderById(folderId);
+      } catch (e) {
+        baseFolder = null;
+      }
     }
-  }
-  if (!baseFolder) {
-    const folderName = SUBFOLDERS[folderKey];
-    baseFolder = folderName ? getOrCreateSubfolder_(root, folderName) : root;
-    if (folderName) {
-      props.setProperty('FOLDER_' + folderKey, baseFolder.getId());
+    if (!baseFolder) {
+      const folderName = SUBFOLDERS[folderKey];
+      baseFolder = folderName ? getOrCreateSubfolder_(root, folderName) : root;
+      if (folderName) {
+        props.setProperty('FOLDER_' + folderKey, baseFolder.getId());
+      }
     }
   }
 
@@ -445,7 +463,7 @@ function getDriveVaultTree_() {
   });
 
   const notesFolder = getOrCreateSubfolder_(root, SUBFOLDERS.NOTES);
-  const papersFolder = getOrCreateSubfolder_(root, SUBFOLDERS.PAST_PAPERS);
+  const papersFolder = getPastPapersFolder_(root);
 
   const tree = {
     id: ROOT_FOLDER_ID,

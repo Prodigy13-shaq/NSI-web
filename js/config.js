@@ -10,6 +10,8 @@ export const CONFIG = {
   CLUB_ACRONYM: 'NSI',
   DRIVE_ROOT_FOLDER_ID: '1ISmP-asO0Od14r2rWIyOcvjbw26L59tL',
   DRIVE_ROOT_URL: 'https://drive.google.com/drive/folders/1ISmP-asO0Od14r2rWIyOcvjbw26L59tL?usp=sharing',
+  DRIVE_PAST_PAPERS_FOLDER_ID: '1yd_l4qRLdZAdLRad04Pj8zuGdFSfly7n',
+  DRIVE_PAST_PAPERS_URL: 'https://drive.google.com/drive/folders/1yd_l4qRLdZAdLRad04Pj8zuGdFSfly7n?usp=sharing',
   FPBU_LECTURERS_URL: 'https://fpbu.usim.edu.my/arabic-language-and-islamic-literature/',
 
   // Paste your Google OAuth 2.0 Web Client ID here:

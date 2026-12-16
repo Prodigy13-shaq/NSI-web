@@ -7,6 +7,8 @@
 
 const DRIVE_ROOT_URL =
   'https://drive.google.com/drive/folders/1ISmP-asO0Od14r2rWIyOcvjbw26L59tL?usp=sharing';
+const DRIVE_PAST_PAPERS_URL =
+  'https://drive.google.com/drive/folders/1yd_l4qRLdZAdLRad04Pj8zuGdFSfly7n?usp=sharing';
 
 export const DEMO_VAULT_TREE = {
   id: 'vault-root',
@@ -390,7 +392,7 @@ export const DEMO_VAULT_TREE = {
       name_ar: '٠٥_أسئلة_السنوات_الماضية',
       type: 'folder',
       folderKey: 'PAST_PAPERS',
-      drive_url: DRIVE_ROOT_URL,
+      drive_url: DRIVE_PAST_PAPERS_URL,
       children: [
         {
           id: 'folder-papers-y1',
@@ -398,7 +400,7 @@ export const DEMO_VAULT_TREE = {
           name_ar: 'أسئلة_السنة_الأولى',
           type: 'folder',
           batch: 'Ihtiyat',
-          drive_url: DRIVE_ROOT_URL,
+          drive_url: DRIVE_PAST_PAPERS_URL,
           children: [
             {
               id: 'paper-nahu1-2025',
@@ -424,7 +426,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Admin',
               updated_at: '2026-12-01',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: DRIVE_PAST_PAPERS_URL,
             },
           ],
         },
@@ -434,7 +436,7 @@ export const DEMO_VAULT_TREE = {
           name_ar: 'أسئلة_السنة_الثانية',
           type: 'folder',
           batch: 'Adraa',
-          drive_url: DRIVE_ROOT_URL,
+          drive_url: DRIVE_PAST_PAPERS_URL,
           children: [
             {
               id: 'paper-balaghah1-2025',
@@ -459,7 +461,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Admin',
               updated_at: '2026-12-03',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: DRIVE_PAST_PAPERS_URL,
             },
           ],
         },
@@ -469,7 +471,7 @@ export const DEMO_VAULT_TREE = {
           name_ar: 'أسئلة_السنة_الثالثة',
           type: 'folder',
           batch: 'Qaysar',
-          drive_url: DRIVE_ROOT_URL,
+          drive_url: DRIVE_PAST_PAPERS_URL,
           children: [
             {
               id: 'paper-abbasi-2025',
@@ -494,7 +496,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Admin',
               updated_at: '2026-12-05',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: DRIVE_PAST_PAPERS_URL,
             },
           ],
         },
@@ -504,7 +506,7 @@ export const DEMO_VAULT_TREE = {
           name_ar: 'أسئلة_السنة_الرابعة',
           type: 'folder',
           batch: 'Mansoura',
-          drive_url: DRIVE_ROOT_URL,
+          drive_url: DRIVE_PAST_PAPERS_URL,
           children: [
             {
               id: 'paper-stilistik-hadis-2025',
@@ -529,7 +531,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Admin',
               updated_at: '2026-12-09',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: DRIVE_PAST_PAPERS_URL,
             },
             {
               id: 'paper-melayu-islam-2025',
@@ -554,7 +556,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Admin',
               updated_at: '2026-12-10',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: DRIVE_PAST_PAPERS_URL,
             },
           ],
         },
