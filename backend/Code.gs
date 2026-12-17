@@ -19,7 +19,7 @@ const MAX_DRIVE_BYTES = 50 * 1024 * 1024 * 1024; // 50 GB hard cap for NSI backe
 
 // Add committee/admin Gmail addresses here (lowercase)
 const ADMIN_EMAILS = [
-  // 'your.admin.email@gmail.com'
+  'shaqiqulbalq@gmail.com'
 ];
 
 const SUBFOLDERS = {

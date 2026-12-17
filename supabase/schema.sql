@@ -71,6 +71,7 @@ as $$
 declare
   v_full_name text;
   v_requested_role text;
+  v_role text;
   v_batch text;
 begin
   v_full_name := coalesce(
@@ -79,6 +80,10 @@ begin
     split_part(coalesce(new.email, 'member'), '@', 1)
   );
   v_requested_role := coalesce(nullif(trim(new.raw_user_meta_data->>'requested_role'), ''), 'student');
+  v_role := case
+    when lower(coalesce(new.email, '')) in ('shaqiqulbalq@gmail.com') then 'admin'
+    else 'student'
+  end;
   v_batch := nullif(trim(new.raw_user_meta_data->>'batch'), '');
 
   insert into public.profiles (id, email, full_name, role, requested_role, batch, status)
@@ -86,7 +91,7 @@ begin
     new.id,
     new.email,
     v_full_name,
-    'student',
+    v_role,
     v_requested_role,
     v_batch,
     'approved'
@@ -207,3 +212,8 @@ begin
 exception
   when duplicate_object then null;
 end $$;
+
+-- 5. Ensure designated admin email is promoted if already registered
+update public.profiles
+set role = 'admin', status = 'approved'
+where lower(email) = 'shaqiqulbalq@gmail.com';
