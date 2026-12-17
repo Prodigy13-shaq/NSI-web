@@ -217,3 +217,12 @@ end $$;
 update public.profiles
 set role = 'admin', status = 'approved'
 where lower(email) = 'shaqiqulbalq@gmail.com';
+
+-- 6. Explicit role grants (required on newer Supabase projects alongside RLS)
+grant usage on schema public to anon, authenticated;
+grant execute on function public.is_admin() to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select on public.batch_demographics to anon, authenticated;
+grant insert, update, delete on public.batch_demographics to authenticated;
+grant select on public.chat_messages to anon, authenticated;
+grant insert, delete on public.chat_messages to authenticated;

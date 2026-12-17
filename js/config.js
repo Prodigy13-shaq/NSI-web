@@ -21,8 +21,8 @@ export const CONFIG = {
   APPS_SCRIPT_URL: '',
 
   // Paste your Supabase Project URL and Anon Key here:
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_URL: 'https://nmgbonbbwbmcnfferhea.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_bygmyKMWKARG_CeRCwWXow_yA3zVr8b',
 };
 
 export const isConfigured = () =>
