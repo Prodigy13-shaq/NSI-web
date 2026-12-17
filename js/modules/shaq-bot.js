@@ -360,11 +360,22 @@ function renderBotMessages(ctx) {
     })
     .join('');
 
-  logEl.querySelectorAll('[data-shaq-jump]').forEach((link) => {
+  logEl.querySelectorAll('.shaq-jump-link, [data-shaq-jump]').forEach((link) => {
     link.addEventListener('click', (e) => {
-      const href = link.getAttribute('data-shaq-jump');
+      const href = link.getAttribute('data-shaq-jump') || link.getAttribute('href');
       if (!href || !href.startsWith('#')) return;
-      const target = document.getElementById(href.slice(1));
+      const targetId = href.slice(1);
+      const activeCtx = ctx || latestCtx;
+      if (typeof activeCtx?.navigateToPage === 'function') {
+        e.preventDefault();
+        activeCtx.navigateToPage(targetId);
+        if (window.innerWidth <= 640) {
+          isOpen = false;
+          syncDrawerOpenState();
+        }
+        return;
+      }
+      const target = document.getElementById(targetId);
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });

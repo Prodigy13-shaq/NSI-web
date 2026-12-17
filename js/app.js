@@ -8,13 +8,42 @@ import { initAuthUI, openAuthModal, renderAuthStatus } from './modules/auth-ui.j
 import { renderLecturers } from './modules/lecturers-ui.js';
 import { renderDemographics } from './modules/demographics-ui.js';
 import { renderCreditCalculator, renderExamSchedule } from './modules/credit-exam-ui.js';
-import { renderVault } from './modules/vault-ui.js';
+import { renderVault, refreshVaultLayout } from './modules/vault-ui.js';
 import { renderChat } from './modules/chat-ui.js';
 import { initShaqBot, syncShaqBotLanguage } from './modules/shaq-bot.js';
+
+const ALLOWED_PAGES = [
+  'home',
+  'batches',
+  'lecturers',
+  'programs',
+  'students',
+  'epanduan',
+  'exams',
+  'notes',
+  'chat',
+  'magazines',
+  'admin',
+];
+
+const PAGE_TITLE_KEYS = {
+  home: 'navHome',
+  batches: 'navBatches',
+  lecturers: 'navLecturers',
+  programs: 'navPrograms',
+  students: 'navStudents',
+  epanduan: 'navEpanduan',
+  exams: 'navExams',
+  notes: 'navNotes',
+  chat: 'navChat',
+  magazines: 'navMagazines',
+  admin: 'navAdmin',
+};
 
 const state = {
   lang: 'en',
   theme: localStorage.getItem('nsi_theme_v1') || 'dark',
+  activePage: 'home',
   idToken: '',
   user: null,
   selectedBatch: 'all',
@@ -82,6 +111,7 @@ const ctx = {
   t,
   esc,
   showToast,
+  navigateToPage: (...args) => navigateToPage(...args),
   openLoginModal: (role = 'student') => openAuthModal(role),
   onDataChanged: async (detail) => {
     if (detail && 'user' in detail) {
@@ -97,6 +127,70 @@ const ctx = {
     }
   },
 };
+
+function updateBreadcrumb(pageId = state.activePage) {
+  const bc = document.getElementById('topbar-page-breadcrumb');
+  if (!bc) return;
+  const rootEl = bc.querySelector('.breadcrumb-root');
+  const curEl = bc.querySelector('.breadcrumb-current');
+  if (rootEl) rootEl.textContent = t('breadcrumbPortal');
+  if (curEl) {
+    const titleKey = PAGE_TITLE_KEYS[pageId] || 'navHome';
+    curEl.textContent = t(titleKey);
+  }
+}
+
+function navigateToPage(pageId, { updateHash = true, animate = true } = {}) {
+  let targetPage = String(pageId || '').replace(/^#/, '').trim().toLowerCase();
+  if (!ALLOWED_PAGES.includes(targetPage)) {
+    targetPage = 'home';
+  }
+  if (targetPage === 'admin' && state.user?.role !== 'admin') {
+    showToast(t('adminAccessDenied'));
+    targetPage = 'home';
+  }
+
+  state.activePage = targetPage;
+
+  let targetSec = null;
+  document.querySelectorAll('.spa-page').forEach((sec) => {
+    const matches = sec.dataset.page === targetPage || sec.id === targetPage;
+    sec.classList.toggle('active', matches);
+    if (matches) targetSec = sec;
+  });
+
+  document.querySelectorAll('.sidebar-nav .nav-link').forEach((link) => {
+    const linkPage =
+      link.getAttribute('data-page-link') ||
+      (link.getAttribute('href') || '').replace(/^#/, '');
+    link.classList.toggle('active', linkPage === targetPage);
+  });
+
+  updateBreadcrumb(targetPage);
+
+  if (updateHash) {
+    history.replaceState(null, '', `#${targetPage}`);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  if (animate && targetSec && window.gsap) {
+    window.gsap.fromTo(
+      targetSec,
+      { opacity: 0, y: 16, scale: 0.992 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out', clearProps: 'opacity,transform' }
+    );
+  }
+
+  requestAnimationFrame(() => {
+    if (targetPage === 'batches') {
+      renderDemographics(ctx);
+    }
+    if (targetPage === 'notes') {
+      refreshVaultLayout?.();
+    }
+  });
+}
 
 function updateThemeToggleLabel() {
   const btn = document.getElementById('theme-toggle');
@@ -127,6 +221,7 @@ function applyLanguage(lang) {
     if (key) el.textContent = t(key);
   });
   updateThemeToggleLabel();
+  updateBreadcrumb(state.activePage);
   const searchInput = document.getElementById('student-search-input');
   if (searchInput) searchInput.placeholder = t('searchStudentPlaceholder');
   renderAll();
@@ -414,7 +509,12 @@ function renderAdmin() {
   adminSection?.classList.toggle('hidden', !isAdmin);
   adminNav?.classList.toggle('hidden', !isAdmin);
 
-  if (!isAdmin) return;
+  if (!isAdmin) {
+    if (state.activePage === 'admin') {
+      navigateToPage('home', { animate: false });
+    }
+    return;
+  }
 
   const quotaEl = document.getElementById('storage-quota-text');
   if (quotaEl && state.data.storage) {
@@ -599,12 +699,31 @@ function wireEvents() {
   });
   backdrop?.addEventListener('click', () => setSidebarCollapsed(true));
 
-  document.querySelectorAll('.sidebar-nav .nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      document.querySelectorAll('.sidebar-nav .nav-link').forEach((l) => l.classList.remove('active'));
-      link.classList.add('active');
-      if (window.innerWidth <= 960) setSidebarCollapsed(true);
-    });
+  // SPA navigation links (.sidebar-nav .nav-link, .sidebar-logo-card, .hero-cta-row, in-page #<page> links)
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"], [data-page-link]');
+    if (!link) return;
+    if (link.closest('.shaq-bot-shell')) return;
+    const rawTarget =
+      link.getAttribute('data-page-link') ||
+      (link.getAttribute('href') || '').replace(/^#/, '');
+    const pageId = rawTarget.trim().toLowerCase();
+    if (!ALLOWED_PAGES.includes(pageId)) return;
+    e.preventDefault();
+    navigateToPage(pageId);
+    if (
+      (link.classList.contains('nav-link') || link.classList.contains('sidebar-logo-card')) &&
+      window.innerWidth <= 960
+    ) {
+      setSidebarCollapsed(true);
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const hashPage = window.location.hash.replace(/^#/, '');
+    if (hashPage) {
+      navigateToPage(hashPage, { updateHash: false });
+    }
   });
 
   // Sidebar batch quick-filter links
@@ -619,7 +738,7 @@ function wireEvents() {
           : `${t('filteredToBatch')} ${state.selectedBatch}`
       );
       renderAll();
-      document.getElementById('batches')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      navigateToPage('batches');
       if (window.innerWidth <= 960) setSidebarCollapsed(true);
     });
   });
@@ -809,7 +928,16 @@ async function bootstrap() {
     });
   }
 
+  const initialHash = window.location.hash.replace(/^#/, '');
+  if (initialHash && initialHash !== 'admin') {
+    navigateToPage(initialHash, { updateHash: false, animate: false });
+  } else {
+    updateBreadcrumb(state.activePage);
+  }
+
   await loadAllData();
+  const postLoadPage = window.location.hash.replace(/^#/, '') || state.activePage || 'home';
+  navigateToPage(postLoadPage, { updateHash: Boolean(window.location.hash), animate: false });
   initAnimations();
 }
 
@@ -871,23 +999,6 @@ function initAnimations() {
       { y: 20, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out', clearProps: 'opacity,transform' },
       '-=0.45'
     );
-
-  document.querySelectorAll('.section').forEach((sec) => {
-    window.gsap.from(sec, {
-      y: 24,
-      opacity: 0,
-      duration: 0.75,
-      ease: 'power2.out',
-      clearProps: 'opacity,transform',
-      scrollTrigger: {
-        trigger: sec,
-        start: 'top 90%',
-        once: true,
-      },
-    });
-  });
-
-  window.ScrollTrigger?.refresh?.();
 }
 
 bootstrap();

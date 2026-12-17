@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/style.css?v=6" />
+  <link rel="stylesheet" href="./css/style.css?v=7" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
@@ -43,7 +43,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-top">
         <div class="sidebar-header-row">
-          <a href="#home" class="sidebar-logo-card">
+          <a href="#home" class="sidebar-logo-card" data-page-link="home">
             <img src="./assets/nsi-logo.jpg" alt="Nadi Sastera Islam Logo" class="sidebar-logo-img" />
             <div class="brand-text">
               <div class="brand-title">نادي الأدب الإسلامي</div>
@@ -54,8 +54,8 @@
         </div>
 
         <nav class="sidebar-nav" style="margin-top:0.85rem;">
-          <a href="#home" class="nav-link active" title="Dashboard"><span class="nav-icon">🏠</span><span class="nav-idx">00</span><span class="nav-label" data-i18n="navHome">Dashboard</span></a>
-          <a href="#batches" class="nav-link" title="Batches"><span class="nav-icon">✦</span><span class="nav-idx">01</span><span class="nav-label" data-i18n="navBatches">Batches</span></a>
+          <a href="#home" class="nav-link active" data-page-link="home" title="Dashboard"><span class="nav-icon">🏠</span><span class="nav-idx">00</span><span class="nav-label" data-i18n="navHome">Dashboard</span></a>
+          <a href="#batches" class="nav-link" data-page-link="batches" title="Batches"><span class="nav-icon">✦</span><span class="nav-idx">01</span><span class="nav-label" data-i18n="navBatches">Batches</span></a>
           <div class="sidebar-batch-list" id="sidebar-batch-list">
             <button type="button" class="sidebar-batch-item" data-nav-batch="Mansoura">
               <span class="batch-dot"></span>
@@ -78,15 +78,15 @@
               <span class="batch-nav-ar">احتياط</span>
             </button>
           </div>
-          <a href="#lecturers" class="nav-link" title="Lecturers"><span class="nav-icon">🎓</span><span class="nav-idx">02</span><span class="nav-label" data-i18n="navLecturers">Lecturers</span></a>
-          <a href="#programs" class="nav-link" title="Programs"><span class="nav-icon">📅</span><span class="nav-idx">03</span><span class="nav-label" data-i18n="navPrograms">Programs</span></a>
-          <a href="#students" class="nav-link" title="Directory"><span class="nav-icon">👥</span><span class="nav-idx">04</span><span class="nav-label" data-i18n="navStudents">Directory</span></a>
-          <a href="#epanduan" class="nav-link" title="ePanduan & Credits"><span class="nav-icon">📘</span><span class="nav-idx">05</span><span class="nav-label" data-i18n="navEpanduan">ePanduan &amp; Credits</span></a>
-          <a href="#exams" class="nav-link" title="Exam Schedule"><span class="nav-icon">🗓</span><span class="nav-idx">06</span><span class="nav-label" data-i18n="navExams">Exam Schedule</span></a>
-          <a href="#notes" class="nav-link" title="Obsidian Vault"><span class="nav-icon">📝</span><span class="nav-idx">07</span><span class="nav-label" data-i18n="navNotes">Obsidian Vault</span></a>
-          <a href="#chat" class="nav-link" title="Discussion Chat"><span class="nav-icon">💬</span><span class="nav-idx">08</span><span class="nav-label" data-i18n="navChat">Discussion Chat</span></a>
-          <a href="#magazines" class="nav-link" title="Magazines"><span class="nav-icon">📖</span><span class="nav-idx">09</span><span class="nav-label" data-i18n="navMagazines">Magazines</span></a>
-          <a href="#admin" class="nav-link hidden" id="nav-admin-link" title="Admin"><span class="nav-icon">⚙</span><span class="nav-idx">10</span><span class="nav-label" data-i18n="navAdmin">Admin</span></a>
+          <a href="#lecturers" class="nav-link" data-page-link="lecturers" title="Lecturers"><span class="nav-icon">🎓</span><span class="nav-idx">02</span><span class="nav-label" data-i18n="navLecturers">Lecturers</span></a>
+          <a href="#programs" class="nav-link" data-page-link="programs" title="Programs"><span class="nav-icon">📅</span><span class="nav-idx">03</span><span class="nav-label" data-i18n="navPrograms">Programs</span></a>
+          <a href="#students" class="nav-link" data-page-link="students" title="Directory"><span class="nav-icon">👥</span><span class="nav-idx">04</span><span class="nav-label" data-i18n="navStudents">Directory</span></a>
+          <a href="#epanduan" class="nav-link" data-page-link="epanduan" title="ePanduan & Credits"><span class="nav-icon">📘</span><span class="nav-idx">05</span><span class="nav-label" data-i18n="navEpanduan">ePanduan &amp; Credits</span></a>
+          <a href="#exams" class="nav-link" data-page-link="exams" title="Exam Schedule"><span class="nav-icon">🗓</span><span class="nav-idx">06</span><span class="nav-label" data-i18n="navExams">Exam Schedule</span></a>
+          <a href="#notes" class="nav-link" data-page-link="notes" title="Obsidian Vault"><span class="nav-icon">📝</span><span class="nav-idx">07</span><span class="nav-label" data-i18n="navNotes">Obsidian Vault</span></a>
+          <a href="#chat" class="nav-link" data-page-link="chat" title="Discussion Chat"><span class="nav-icon">💬</span><span class="nav-idx">08</span><span class="nav-label" data-i18n="navChat">Discussion Chat</span></a>
+          <a href="#magazines" class="nav-link" data-page-link="magazines" title="Magazines"><span class="nav-icon">📖</span><span class="nav-idx">09</span><span class="nav-label" data-i18n="navMagazines">Magazines</span></a>
+          <a href="#admin" class="nav-link hidden" id="nav-admin-link" data-page-link="admin" title="Admin"><span class="nav-icon">⚙</span><span class="nav-idx">10</span><span class="nav-label" data-i18n="navAdmin">Admin</span></a>
         </nav>
       </div>
 
@@ -105,7 +105,7 @@
       <header class="topbar">
         <div style="display:flex;align-items:center;gap:0.75rem;">
           <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
-          <span class="topbar-subtitle" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">NSI PORTAL · 50 GB DRIVE &amp; SUPABASE</span>
+          <div class="topbar-breadcrumb" id="topbar-page-breadcrumb"><span class="breadcrumb-root">NSI Portal</span><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Dashboard</span></div>
         </div>
 
         <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
@@ -133,7 +133,7 @@
       </div>
 
       <!-- 00 / GLASSY DASHBOARD HERO -->
-      <section id="home">
+      <section id="home" class="spa-page active" data-page="home">
         <div class="hero-dashboard" id="hero-interactive-card">
           <div>
             <span class="hero-tag" data-i18n="heroTag">EST. ISLAMIC LITERATURE &amp; HERITAGE COLLECTIVE</span>
@@ -146,9 +146,9 @@
               The digital sanctuary of نادي الأدب الإسلامي (NSI) — uniting cohorts, academic guides, shared scholarship, and living batch memories.
             </p>
             <div class="hero-cta-row">
-              <a href="#batches" class="btn btn-primary" data-i18n="navBatches">Batches</a>
-              <a href="#programs" class="btn btn-glass" data-i18n="heroCtaPrimary">Explore Programs</a>
-              <a href="#notes" class="btn btn-glass" data-i18n="heroCtaSecondary">Access Obsidian Vault</a>
+              <a href="#batches" class="btn btn-primary" data-page-link="batches" data-i18n="navBatches">Batches</a>
+              <a href="#programs" class="btn btn-glass" data-page-link="programs" data-i18n="heroCtaPrimary">Explore Programs</a>
+              <a href="#notes" class="btn btn-glass" data-page-link="notes" data-i18n="heroCtaSecondary">Access Obsidian Vault</a>
             </div>
           </div>
 
@@ -185,7 +185,7 @@
       </section>
 
       <!-- 01 / BATCHES HUB (Mansoura, Qaysar, Adraa, Ihtiyat) -->
-      <section id="batches" class="section">
+      <section id="batches" class="section spa-page" data-page="batches">
         <div class="section-header">
           <div>
             <span class="section-index">01 / COHORT CHAPTERS</span>
@@ -199,7 +199,7 @@
       </section>
 
       <!-- 02 / FPBU USIM LECTURERS -->
-      <section id="lecturers" class="section">
+      <section id="lecturers" class="section spa-page" data-page="lecturers">
         <div class="section-header">
           <div>
             <span class="section-index">02 / FACULTY DIRECTORY</span>
@@ -211,7 +211,7 @@
       </section>
 
       <!-- 03 / PROGRAMS -->
-      <section id="programs" class="section">
+      <section id="programs" class="section spa-page" data-page="programs">
         <div class="section-header">
           <div>
             <span class="section-index">03 / PROGRAMS &amp; MEDIA</span>
@@ -227,7 +227,7 @@
       </section>
 
       <!-- 04 / STUDENT DIRECTORY -->
-      <section id="students" class="section">
+      <section id="students" class="section spa-page" data-page="students">
         <div class="section-header">
           <div>
             <span class="section-index">04 / COHORT REGISTRY</span>
@@ -240,7 +240,7 @@
       </section>
 
       <!-- 05 / EPANDUAN & 126-CREDIT CALCULATOR -->
-      <section id="epanduan" class="section">
+      <section id="epanduan" class="section spa-page" data-page="epanduan">
         <div class="section-header">
           <div>
             <span class="section-index">05 / ACADEMIC COMPASS</span>
@@ -263,7 +263,7 @@
       </section>
 
       <!-- 06 / EXAM SCHEDULE -->
-      <section id="exams" class="section">
+      <section id="exams" class="section spa-page" data-page="exams">
         <div class="section-header">
           <div>
             <span class="section-index">06 / TIMETABLE</span>
@@ -275,7 +275,7 @@
       </section>
 
       <!-- 07 / OBSIDIAN DRIVE VAULT -->
-      <section id="notes" class="section">
+      <section id="notes" class="section spa-page" data-page="notes">
         <div class="section-header">
           <div>
             <span class="section-index">07 / OBSIDIAN DRIVE VAULT</span>
@@ -288,7 +288,7 @@
       </section>
 
       <!-- 08 / DISCUSSION CHAT -->
-      <section id="chat" class="section">
+      <section id="chat" class="section spa-page" data-page="chat">
         <div class="section-header">
           <div>
             <span class="section-index">08 / COMMUNITY FORUM</span>
@@ -300,7 +300,7 @@
       </section>
 
       <!-- 09 / BATCH MAGAZINES -->
-      <section id="magazines" class="section">
+      <section id="magazines" class="section spa-page" data-page="magazines">
         <div class="section-header">
           <div>
             <span class="section-index">09 / LIVING ARCHIVE</span>
@@ -312,7 +312,7 @@
       </section>
 
       <!-- 10 / ADMIN CONSOLE -->
-      <section id="admin" class="section hidden">
+      <section id="admin" class="section spa-page hidden" data-page="admin">
         <div class="section-header">
           <div>
             <span class="section-index">10 / COMMITTEE CONSOLE</span>
@@ -490,6 +490,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script type="module" src="./js/app.js?v=6"></script>
+  <script type="module" src="./js/app.js?v=7"></script>
 </body>
 </html>

@@ -1,6 +1,9 @@
 export const TRANSLATIONS = {
   en: {
     brandSub: 'NADI SASTERA ISLAM',
+    breadcrumbPortal: 'NSI Portal',
+    rhoNetworkLabel: 'Rho Network',
+    adminAccessDenied: 'Admin access required.',
     navHome: 'Dashboard',
     navBatches: 'Batches',
     navLecturers: 'Lecturers',
@@ -113,6 +116,9 @@ export const TRANSLATIONS = {
   },
   ar: {
     brandSub: 'نادي الأدب الإسلامي',
+    breadcrumbPortal: 'بوابة النادي',
+    rhoNetworkLabel: 'شبكة رو',
+    adminAccessDenied: 'يتطلب صلاحية المشرف.',
     navHome: 'لوحة التحكم',
     navBatches: 'الدفعات',
     navLecturers: 'المحاضرون',

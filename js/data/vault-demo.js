@@ -44,10 +44,10 @@ export const DEMO_VAULT_TREE = {
               subject: 'BAL1043 · Nahu I',
               semester: 'Semester 1',
               tags: ['nahu', 'ihtiyat', 'sintaksis', 'usim'],
-              links: ['note-saraf1-awzan', 'paper-nahu1-2025'],
+              links: ['note-saraf1-awzan', 'pdf-1DGOp4kwZY'],
               wikiLinks: [
                 "Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah",
-                'Past Year Paper: BAL1043 Nahu I (Sem 1 2025/2026)',
+                'BAL1043 - Nahu I',
               ],
               summary_md: [
                 "# Nahu I — Alamat al-I'rab (علامات الإعراب)",
@@ -60,12 +60,12 @@ export const DEMO_VAULT_TREE = {
                 '',
                 '## Pautan Berkaitan',
                 "- Lihat morfologi kata kerja di [[Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah]].",
-                '- Latihan soalan tahun lepas: [[Past Year Paper: BAL1043 Nahu I (Sem 1 2025/2026)]].',
+                '- Latihan soalan tahun lepas: [[BAL1043 - Nahu I]].',
               ].join('\n'),
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-11-12',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
             {
               id: 'note-saraf1-awzan',
@@ -98,7 +98,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-11-18',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
           ],
         },
@@ -121,11 +121,11 @@ export const DEMO_VAULT_TREE = {
               subject: 'BAS2503 · Balaghah I',
               semester: 'Semester 3',
               tags: ['balaghah', 'bayan', 'adraa', 'retorik'],
-              links: ['note-jahiliyyah-muallaqat', 'note-stilistik-hadis', 'paper-balaghah1-2025'],
+              links: ['note-jahiliyyah-muallaqat', 'note-stilistik-hadis', 'pdf-19IB4AwaR8'],
               wikiLinks: [
                 "Sastera Jahiliyyah: Struktur Qasidah & al-Mu'allaqat",
                 "Stilistik Hadis: Analisis Uslubiyyah dalam Jawami' al-Kalim",
-                'Past Year Paper: BAS2503 Balaghah I (Sem 1 2025/2026)',
+                'UTK2012 - 20142015 CTPS JUN .pdf',
               ],
               summary_md: [
                 '# Balaghah I — Ilm al-Bayan (علم البيان)',
@@ -139,12 +139,12 @@ export const DEMO_VAULT_TREE = {
                 '## Pautan Berkaitan',
                 "- Aplikasi imejan puitis dalam [[Sastera Jahiliyyah: Struktur Qasidah & al-Mu'allaqat]].",
                 "- Analisis lanjutan gaya bahasa: [[Stilistik Hadis: Analisis Uslubiyyah dalam Jawami' al-Kalim]].",
-                '- Ulang kaji peperiksaan: [[Past Year Paper: BAS2503 Balaghah I (Sem 1 2025/2026)]].',
+                '- Latihan pemikiran kritis: [[UTK2012 - 20142015 CTPS JUN .pdf]].',
               ].join('\n'),
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-11-24',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
             {
               id: 'note-perkamusan-mujam',
@@ -178,7 +178,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-11-29',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
             {
               id: 'note-jahiliyyah-muallaqat',
@@ -208,7 +208,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-12-01',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
           ],
         },
@@ -231,11 +231,10 @@ export const DEMO_VAULT_TREE = {
               subject: 'BAS3623 · Sastera Abbasi',
               semester: 'Semester 5',
               tags: ['sastera-abbasi', 'qaysar', 'prosa', 'puisi'],
-              links: ['note-jahiliyyah-muallaqat', 'note-metode-sastera-islam', 'paper-abbasi-2025'],
+              links: ['note-jahiliyyah-muallaqat', 'note-metode-sastera-islam'],
               wikiLinks: [
                 "Sastera Jahiliyyah: Struktur Qasidah & al-Mu'allaqat",
                 'Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik',
-                'Past Year Paper: BAS3623 Sastera Abbasi (Sem 1 2025/2026)',
               ],
               summary_md: [
                 '# Sastera Abbasi — Al-Muwalladun & Keemasan Prosa',
@@ -245,12 +244,11 @@ export const DEMO_VAULT_TREE = {
                 '## Pautan Berkaitan',
                 "- Bandingkan struktur klasik: [[Sastera Jahiliyyah: Struktur Qasidah & al-Mu'allaqat]].",
                 '- Kerangka nilai Islam: [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]].',
-                '- Latihan peperiksaan: [[Past Year Paper: BAS3623 Sastera Abbasi (Sem 1 2025/2026)]].',
               ].join('\n'),
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-12-02',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
             {
               id: 'note-fiqh-bahasa',
@@ -280,7 +278,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-12-04',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
             {
               id: 'note-metode-sastera-islam',
@@ -309,7 +307,7 @@ export const DEMO_VAULT_TREE = {
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-12-06',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
           ],
         },
@@ -332,11 +330,10 @@ export const DEMO_VAULT_TREE = {
               subject: 'BAS4813 · Stilistik Hadis',
               semester: 'Semester 7',
               tags: ['stilistik', 'hadis', 'uslubiyyah', 'mansoura'],
-              links: ['note-balaghah1-bayan', 'note-fiqh-bahasa', 'paper-stilistik-hadis-2025'],
+              links: ['note-balaghah1-bayan', 'note-fiqh-bahasa'],
               wikiLinks: [
                 'Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)',
                 "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib",
-                'Past Year Paper: BAS4813 Stilistik Hadis (Sem 1 2025/2026)',
               ],
               summary_md: [
                 '# Stilistik Hadis — Al-Mustawayat al-Uslubiyyah',
@@ -345,12 +342,11 @@ export const DEMO_VAULT_TREE = {
                 '',
                 '## Pautan Berkaitan',
                 '- Asas imejan retorik: [[Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)]].',
-                '- Soalan latihan peperiksaan: [[Past Year Paper: BAS4813 Stilistik Hadis (Sem 1 2025/2026)]].',
               ].join('\n'),
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-12-08',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
             {
               id: 'note-melayu-islam',
@@ -363,10 +359,10 @@ export const DEMO_VAULT_TREE = {
               subject: 'BAS4633 · Sastera Melayu Islam',
               semester: 'Semester 7',
               tags: ['sastera-melayu-islam', 'mansoura', 'nusantara'],
-              links: ['note-metode-sastera-islam', 'paper-melayu-islam-2025'],
+              links: ['note-metode-sastera-islam', 'pdf-1Pql1mTMiI'],
               wikiLinks: [
                 'Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik',
-                'Past Year Paper: BAS4633 Sastera Melayu Islam (Sem 1 2025/2026)',
+                'Hubungan Etnik - UTE1012',
               ],
               summary_md: [
                 '# Sastera Melayu Islam — Warisan Persuratan Jawi & Sufi',
@@ -375,12 +371,12 @@ export const DEMO_VAULT_TREE = {
                 '',
                 '## Pautan Berkaitan',
                 '- Pendekatan kritikan: [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]].',
-                '- Soalan tahun lepas: [[Past Year Paper: BAS4633 Sastera Melayu Islam (Sem 1 2025/2026)]].',
+                '- Rujukan silang kenegaraan: [[Hubungan Etnik - UTE1012]].',
               ].join('\n'),
               uploaded_by_name: 'NSI Academic Bureau',
               updated_at: '2026-12-10',
               drive_file_id: '',
-              drive_url: DRIVE_ROOT_URL,
+              drive_url: '',
             },
           ],
         },
@@ -395,171 +391,1640 @@ export const DEMO_VAULT_TREE = {
       drive_url: DRIVE_PAST_PAPERS_URL,
       children: [
         {
-          id: 'folder-papers-y1',
-          name: 'Year_1_Papers',
-          name_ar: 'أسئلة_السنة_الأولى',
-          type: 'folder',
-          batch: 'Ihtiyat',
-          drive_url: DRIVE_PAST_PAPERS_URL,
-          children: [
+          "id": "folder-papers-bal1043",
+          "name": "BAL1043",
+          "name_ar": "BAL1043 · النحو ١",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "BAL1043",
+          "batch": "Ihtiyat",
+          "drive_file_id": "17fqxqiEZHQfUgbeMni7BZarP7l0bp5MX",
+          "drive_url": "https://drive.google.com/drive/folders/17fqxqiEZHQfUgbeMni7BZarP7l0bp5MX",
+          "children": [
             {
-              id: 'paper-nahu1-2025',
-              name: 'PAST_YEAR_BAL1043_Nahu_1_2025_2026.pdf',
-              title: 'Past Year Paper: BAL1043 Nahu I (Sem 1 2025/2026)',
-              title_ar: 'أسئلة السنوات الماضية: النحو ١ (٢٠٢٥/٢٠٢٦)',
-              type: 'file',
-              kind: 'past_paper',
-              batch: 'Ihtiyat',
-              subject: 'BAL1043 · Nahu I',
-              semester: 'Semester 1',
-              tags: ['past-paper', 'nahu', 'ihtiyat', 'exam'],
-              links: ['note-nahu1-irab'],
-              wikiLinks: ["Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"],
-              summary_md: [
-                '# Past Year Paper — BAL1043 Nahu I',
-                '',
-                "- **Bahagian A:** Objektif & pengenalpastian tanda I'rab (20 markah).",
-                "- **Bahagian B:** Analisis ayat (*I'rab al-Jumal*) dan pembezaan *Mubtada'/Khabar* serta *Fa'il/Na'ib Fa'il* (40 markah).",
-                '',
-                "Rujuk nota ulang kaji: [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]].",
-              ].join('\n'),
-              uploaded_by_name: 'NSI Admin',
-              updated_at: '2026-12-01',
-              drive_file_id: '',
-              drive_url: DRIVE_PAST_PAPERS_URL,
-            },
-          ],
+              "id": "pdf-1DGOp4kwZY",
+              "drive_file_id": "1DGOp4kwZYgqWkfftW0Mx3shKx8KpWDJW",
+              "drive_url": "https://drive.google.com/file/d/1DGOp4kwZYgqWkfftW0Mx3shKx8KpWDJW/view",
+              "preview_url": "https://drive.google.com/file/d/1DGOp4kwZYgqWkfftW0Mx3shKx8KpWDJW/preview",
+              "name": "BAL1043 - Nahu I.pdf",
+              "title": "BAL1043 - Nahu I",
+              "title_ar": "امتحان سابق: BAL1043 · النحو ١",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAL1043 · Nahu I",
+              "subjectCode": "BAL1043",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 784786,
+              "tags": [
+                "past-paper",
+                "bal1043",
+                "nahu",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-nahu1-irab",
+                "note-saraf1-awzan"
+              ],
+              "wikiLinks": [
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah",
+                "Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah"
+              ],
+              "summary_md": "# BAL1043 - Nahu I\n\nKertas soalan peperiksaan akhir terdahulu bagi kursus **BAL1043 Nahu I** (sintaksis bahasa Arab asas & alamat i'rab).\n\n- **Kod Kursus:** BAL1043 · Nahu I\n- **Saiz Fail PDF:** 766 KB (`784,786 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAL1043`)\n\n## Pautan Nota Berkaitan\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]\n- [[Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
         },
         {
-          id: 'folder-papers-y2',
-          name: 'Year_2_Papers',
-          name_ar: 'أسئلة_السنة_الثانية',
-          type: 'folder',
-          batch: 'Adraa',
-          drive_url: DRIVE_PAST_PAPERS_URL,
-          children: [
+          "id": "folder-papers-bal4093",
+          "name": "BAL4093",
+          "name_ar": "BAL4093 · النحو التطبيقي ٢",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "BAL4093",
+          "batch": "Qaysar / Mansoura",
+          "drive_file_id": "1g_ihaDzbKp7nnt4IPYguFAfH36HGZUId",
+          "drive_url": "https://drive.google.com/drive/folders/1g_ihaDzbKp7nnt4IPYguFAfH36HGZUId",
+          "children": [
             {
-              id: 'paper-balaghah1-2025',
-              name: 'PAST_YEAR_BAS2503_Balaghah_1_2025_2026.pdf',
-              title: 'Past Year Paper: BAS2503 Balaghah I (Sem 1 2025/2026)',
-              title_ar: 'أسئلة السنوات الماضية: البلاغة ١ (٢٠٢٥/٢٠٢٦)',
-              type: 'file',
-              kind: 'past_paper',
-              batch: 'Adraa',
-              subject: 'BAS2503 · Balaghah I',
-              semester: 'Semester 3',
-              tags: ['past-paper', 'balaghah', 'adraa', 'exam'],
-              links: ['note-balaghah1-bayan'],
-              wikiLinks: ['Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)'],
-              summary_md: [
-                '# Past Year Paper — BAS2503 Balaghah I',
-                '',
-                "- **Fokus Soalan:** Mengeluarkan rukun *Tashbih*, membezakan *Isti'arah Tasrihiyyah* dan *Makniyyah* dalam petikan ayat al-Quran serta syair Arab.",
-                '',
-                'Rujuk nota ulang kaji: [[Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)]].',
-              ].join('\n'),
-              uploaded_by_name: 'NSI Admin',
-              updated_at: '2026-12-03',
-              drive_file_id: '',
-              drive_url: DRIVE_PAST_PAPERS_URL,
+              "id": "pdf-1XXQyHmD6P",
+              "drive_file_id": "1XXQyHmD6PWrH-uVhZdaWquyilwga0CbU",
+              "drive_url": "https://drive.google.com/file/d/1XXQyHmD6PWrH-uVhZdaWquyilwga0CbU/view",
+              "preview_url": "https://drive.google.com/file/d/1XXQyHmD6PWrH-uVhZdaWquyilwga0CbU/preview",
+              "name": "BAL4093 - Nahu Gunaan 2 (1).pdf",
+              "title": "BAL4093 - Nahu Gunaan 2 (1)",
+              "title_ar": "امتحان سابق: BAL4093 · النحو التطبيقي ٢ — (1)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAL4093 · Nahu Gunaan II",
+              "subjectCode": "BAL4093",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Semester 4",
+              "sizeBytes": 1733683,
+              "tags": [
+                "past-paper",
+                "bal4093",
+                "nahu-gunaan",
+                "sintaksis",
+                "usim"
+              ],
+              "links": [
+                "note-nahu1-irab",
+                "note-saraf1-awzan"
+              ],
+              "wikiLinks": [
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah",
+                "Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah"
+              ],
+              "summary_md": "# BAL4093 - Nahu Gunaan 2 (1)\n\nKoleksi kertas soalan peperiksaan **BAL4093 Nahu Gunaan II** (al-Nahu al-Tatbiqi II) merangkumi latihan analisis teks dan aplikasi qawaid nahu.\n\n- **Kod Kursus:** BAL4093 · Nahu Gunaan II\n- **Saiz Fail PDF:** 1.65 MB (`1,733,683 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAL4093`)\n\n## Pautan Nota Berkaitan\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]\n- [[Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
             },
-          ],
+            {
+              "id": "pdf-1uzjp_aUt9",
+              "drive_file_id": "1uzjp_aUt99856tV-OsPl-NCL4WuMymne",
+              "drive_url": "https://drive.google.com/file/d/1uzjp_aUt99856tV-OsPl-NCL4WuMymne/view",
+              "preview_url": "https://drive.google.com/file/d/1uzjp_aUt99856tV-OsPl-NCL4WuMymne/preview",
+              "name": "BAL4093 - Nahu Gunaan 2.pdf",
+              "title": "BAL4093 - Nahu Gunaan 2",
+              "title_ar": "امتحان سابق: BAL4093 · النحو التطبيقي ٢ — نسخة ٢",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAL4093 · Nahu Gunaan II",
+              "subjectCode": "BAL4093",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Semester 4",
+              "sizeBytes": 105051,
+              "tags": [
+                "past-paper",
+                "bal4093",
+                "nahu-gunaan",
+                "sintaksis",
+                "usim"
+              ],
+              "links": [
+                "note-nahu1-irab",
+                "note-saraf1-awzan"
+              ],
+              "wikiLinks": [
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah",
+                "Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah"
+              ],
+              "summary_md": "# BAL4093 - Nahu Gunaan 2\n\nKoleksi kertas soalan peperiksaan **BAL4093 Nahu Gunaan II** (al-Nahu al-Tatbiqi II) merangkumi latihan analisis teks dan aplikasi qawaid nahu.\n\n- **Kod Kursus:** BAL4093 · Nahu Gunaan II\n- **Saiz Fail PDF:** 103 KB (`105,051 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAL4093`)\n\n## Pautan Nota Berkaitan\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]\n- [[Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1dOJtEtsdG",
+              "drive_file_id": "1dOJtEtsdGVyxD977zWLujPVWJ8fnKaXJ",
+              "drive_url": "https://drive.google.com/file/d/1dOJtEtsdGVyxD977zWLujPVWJ8fnKaXJ/view",
+              "preview_url": "https://drive.google.com/file/d/1dOJtEtsdGVyxD977zWLujPVWJ8fnKaXJ/preview",
+              "name": "BAL4093 - Nahu Gunaan II (1).pdf",
+              "title": "BAL4093 - Nahu Gunaan II (1)",
+              "title_ar": "امتحان سابق: BAL4093 · النحو التطبيقي ٢ — (1)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAL4093 · Nahu Gunaan II",
+              "subjectCode": "BAL4093",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Semester 4",
+              "sizeBytes": 1778236,
+              "tags": [
+                "past-paper",
+                "bal4093",
+                "nahu-gunaan",
+                "sintaksis",
+                "usim"
+              ],
+              "links": [
+                "note-nahu1-irab",
+                "note-saraf1-awzan"
+              ],
+              "wikiLinks": [
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah",
+                "Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah"
+              ],
+              "summary_md": "# BAL4093 - Nahu Gunaan II (1)\n\nKoleksi kertas soalan peperiksaan **BAL4093 Nahu Gunaan II** (al-Nahu al-Tatbiqi II) merangkumi latihan analisis teks dan aplikasi qawaid nahu.\n\n- **Kod Kursus:** BAL4093 · Nahu Gunaan II\n- **Saiz Fail PDF:** 1.70 MB (`1,778,236 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAL4093`)\n\n## Pautan Nota Berkaitan\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]\n- [[Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1P7sFRB-I4",
+              "drive_file_id": "1P7sFRB-I4unP6ef3QHKHBJInplkPjar9",
+              "drive_url": "https://drive.google.com/file/d/1P7sFRB-I4unP6ef3QHKHBJInplkPjar9/view",
+              "preview_url": "https://drive.google.com/file/d/1P7sFRB-I4unP6ef3QHKHBJInplkPjar9/preview",
+              "name": "BAL4093 - Nahu Gunaan II.pdf",
+              "title": "BAL4093 - Nahu Gunaan II",
+              "title_ar": "امتحان سابق: BAL4093 · النحو التطبيقي ٢",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAL4093 · Nahu Gunaan II",
+              "subjectCode": "BAL4093",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Semester 4",
+              "sizeBytes": 189777,
+              "tags": [
+                "past-paper",
+                "bal4093",
+                "nahu-gunaan",
+                "sintaksis",
+                "usim"
+              ],
+              "links": [
+                "note-nahu1-irab",
+                "note-saraf1-awzan"
+              ],
+              "wikiLinks": [
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah",
+                "Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah"
+              ],
+              "summary_md": "# BAL4093 - Nahu Gunaan II\n\nKoleksi kertas soalan peperiksaan **BAL4093 Nahu Gunaan II** (al-Nahu al-Tatbiqi II) merangkumi latihan analisis teks dan aplikasi qawaid nahu.\n\n- **Kod Kursus:** BAL4093 · Nahu Gunaan II\n- **Saiz Fail PDF:** 185 KB (`189,777 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAL4093`)\n\n## Pautan Nota Berkaitan\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]\n- [[Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1uHHA2C3i8",
+              "drive_file_id": "1uHHA2C3i8vvQzkaF8amyl88RFa-nR1Cl",
+              "drive_url": "https://drive.google.com/file/d/1uHHA2C3i8vvQzkaF8amyl88RFa-nR1Cl/view",
+              "preview_url": "https://drive.google.com/file/d/1uHHA2C3i8vvQzkaF8amyl88RFa-nR1Cl/preview",
+              "name": "BAL4093 - Nahu Gunaan ii (2).pdf",
+              "title": "BAL4093 - Nahu Gunaan ii (2)",
+              "title_ar": "امتحان سابق: BAL4093 · النحو التطبيقي ٢ — (2)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAL4093 · Nahu Gunaan II",
+              "subjectCode": "BAL4093",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Semester 4",
+              "sizeBytes": 88794,
+              "tags": [
+                "past-paper",
+                "bal4093",
+                "nahu-gunaan",
+                "sintaksis",
+                "usim"
+              ],
+              "links": [
+                "note-nahu1-irab",
+                "note-saraf1-awzan"
+              ],
+              "wikiLinks": [
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah",
+                "Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah"
+              ],
+              "summary_md": "# BAL4093 - Nahu Gunaan ii (2)\n\nKoleksi kertas soalan peperiksaan **BAL4093 Nahu Gunaan II** (al-Nahu al-Tatbiqi II) merangkumi latihan analisis teks dan aplikasi qawaid nahu.\n\n- **Kod Kursus:** BAL4093 · Nahu Gunaan II\n- **Saiz Fail PDF:** 87 KB (`88,794 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAL4093`)\n\n## Pautan Nota Berkaitan\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]\n- [[Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1VYG4CDiNL",
+              "drive_file_id": "1VYG4CDiNLDmHG5zAyVh4u7spx-PvpHj0",
+              "drive_url": "https://drive.google.com/file/d/1VYG4CDiNLDmHG5zAyVh4u7spx-PvpHj0/view",
+              "preview_url": "https://drive.google.com/file/d/1VYG4CDiNLDmHG5zAyVh4u7spx-PvpHj0/preview",
+              "name": "BAL4093 al-Nahu al-tatbiqi II.pdf",
+              "title": "BAL4093 al-Nahu al-tatbiqi II",
+              "title_ar": "امتحان سابق: BAL4093 · النحو التطبيقي ٢ — النحو التطبيقي",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAL4093 · Nahu Gunaan II",
+              "subjectCode": "BAL4093",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Semester 4",
+              "sizeBytes": 2355001,
+              "tags": [
+                "past-paper",
+                "bal4093",
+                "nahu-gunaan",
+                "sintaksis",
+                "usim"
+              ],
+              "links": [
+                "note-nahu1-irab",
+                "note-saraf1-awzan"
+              ],
+              "wikiLinks": [
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah",
+                "Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah"
+              ],
+              "summary_md": "# BAL4093 al-Nahu al-tatbiqi II\n\nKoleksi kertas soalan peperiksaan **BAL4093 Nahu Gunaan II** (al-Nahu al-Tatbiqi II) merangkumi latihan analisis teks dan aplikasi qawaid nahu.\n\n- **Kod Kursus:** BAL4093 · Nahu Gunaan II\n- **Saiz Fail PDF:** 2.25 MB (`2,355,001 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAL4093`)\n\n## Pautan Nota Berkaitan\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]\n- [[Saraf I: Wazan & Tasrif al-Af'al al-Thulathiyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
         },
         {
-          id: 'folder-papers-y3',
-          name: 'Year_3_Papers',
-          name_ar: 'أسئلة_السنة_الثالثة',
-          type: 'folder',
-          batch: 'Qaysar',
-          drive_url: DRIVE_PAST_PAPERS_URL,
-          children: [
+          "id": "folder-papers-bap3072",
+          "name": "BAP3072",
+          "name_ar": "BAP3072 · مناهج البحث العلمي",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "BAP3072",
+          "batch": "Qaysar / Mansoura",
+          "drive_file_id": "1sT2CpA-3OaJLGbunwZqVktZnoWiL2vMw",
+          "drive_url": "https://drive.google.com/drive/folders/1sT2CpA-3OaJLGbunwZqVktZnoWiL2vMw",
+          "children": [
             {
-              id: 'paper-abbasi-2025',
-              name: 'PAST_YEAR_BAS3623_Sastera_Abbasi_2025_2026.pdf',
-              title: 'Past Year Paper: BAS3623 Sastera Abbasi (Sem 1 2025/2026)',
-              title_ar: 'أسئلة السنوات الماضية: الأدب العباسي (٢٠٢٥/٢٠٢٦)',
-              type: 'file',
-              kind: 'past_paper',
-              batch: 'Qaysar',
-              subject: 'BAS3623 · Sastera Abbasi',
-              semester: 'Semester 5',
-              tags: ['past-paper', 'sastera-abbasi', 'qaysar', 'exam'],
-              links: ['note-abbasi-tajdid'],
-              wikiLinks: ['Sastera Abbasi: Gerakan Tajdid Puisi & Prosa al-Jahiz'],
-              summary_md: [
-                '# Past Year Paper — BAS3623 Sastera Abbasi',
-                '',
-                "- **Fokus Esei:** Faktor pembaruan puisi Abbasi, ciri gaya bahasa *Badi'*, dan sumbangan prosa al-Jahiz.",
-                '',
-                'Rujuk nota ulang kaji: [[Sastera Abbasi: Gerakan Tajdid Puisi & Prosa al-Jahiz]].',
-              ].join('\n'),
-              uploaded_by_name: 'NSI Admin',
-              updated_at: '2026-12-05',
-              drive_file_id: '',
-              drive_url: DRIVE_PAST_PAPERS_URL,
+              "id": "pdf-1_Mr9F828N",
+              "drive_file_id": "1_Mr9F828Ntk168DYT2O2i7o5TyitEIDZ",
+              "drive_url": "https://drive.google.com/file/d/1_Mr9F828Ntk168DYT2O2i7o5TyitEIDZ/view",
+              "preview_url": "https://drive.google.com/file/d/1_Mr9F828Ntk168DYT2O2i7o5TyitEIDZ/preview",
+              "name": "BAP3072 - Methodologi Penyelidikan 2015.pdf",
+              "title": "BAP3072 - Methodologi Penyelidikan 2015",
+              "title_ar": "امتحان سابق: BAP3072 · مناهج البحث العلمي — 2015",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAP3072 · Metodologi Penyelidikan",
+              "subjectCode": "BAP3072",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Semester 5",
+              "sizeBytes": 39342,
+              "tags": [
+                "past-paper",
+                "bap3072",
+                "metodologi",
+                "penyelidikan",
+                "usim"
+              ],
+              "links": [
+                "note-metode-sastera-islam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BAP3072 - Methodologi Penyelidikan 2015\n\nKertas peperiksaan **BAP3072 Metodologi Penyelidikan** untuk persiapan kertas cadangan kajian ilmiah dan penulisan akademik.\n\n- **Kod Kursus:** BAP3072 · Metodologi Penyelidikan\n- **Saiz Fail PDF:** 38 KB (`39,342 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAP3072`)\n\n## Pautan Nota Berkaitan\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
             },
-          ],
+            {
+              "id": "pdf-1klEuvqvMQ",
+              "drive_file_id": "1klEuvqvMQyB8OWSDjpT_B3BY93Lu_QaJ",
+              "drive_url": "https://drive.google.com/file/d/1klEuvqvMQyB8OWSDjpT_B3BY93Lu_QaJ/view",
+              "preview_url": "https://drive.google.com/file/d/1klEuvqvMQyB8OWSDjpT_B3BY93Lu_QaJ/preview",
+              "name": "BAP3072 - Metodologi Penyelidikan 2014.pdf",
+              "title": "BAP3072 - Metodologi Penyelidikan 2014",
+              "title_ar": "امتحان سابق: BAP3072 · مناهج البحث العلمي — 2014",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAP3072 · Metodologi Penyelidikan",
+              "subjectCode": "BAP3072",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Semester 5",
+              "sizeBytes": 24467,
+              "tags": [
+                "past-paper",
+                "bap3072",
+                "metodologi",
+                "penyelidikan",
+                "usim"
+              ],
+              "links": [
+                "note-metode-sastera-islam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BAP3072 - Metodologi Penyelidikan 2014\n\nKertas peperiksaan **BAP3072 Metodologi Penyelidikan** untuk persiapan kertas cadangan kajian ilmiah dan penulisan akademik.\n\n- **Kod Kursus:** BAP3072 · Metodologi Penyelidikan\n- **Saiz Fail PDF:** 24 KB (`24,467 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAP3072`)\n\n## Pautan Nota Berkaitan\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1E7R_Ujzax",
+              "drive_file_id": "1E7R_UjzaxLvByQMzgq8ywQN0Xh-D4__v",
+              "drive_url": "https://drive.google.com/file/d/1E7R_UjzaxLvByQMzgq8ywQN0Xh-D4__v/view",
+              "preview_url": "https://drive.google.com/file/d/1E7R_UjzaxLvByQMzgq8ywQN0Xh-D4__v/preview",
+              "name": "BAP3072 - Metodologi Penyelidikan 2016.pdf",
+              "title": "BAP3072 - Metodologi Penyelidikan 2016",
+              "title_ar": "امتحان سابق: BAP3072 · مناهج البحث العلمي — 2016",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BAP3072 · Metodologi Penyelidikan",
+              "subjectCode": "BAP3072",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Semester 5",
+              "sizeBytes": 208545,
+              "tags": [
+                "past-paper",
+                "bap3072",
+                "metodologi",
+                "penyelidikan",
+                "usim"
+              ],
+              "links": [
+                "note-metode-sastera-islam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BAP3072 - Metodologi Penyelidikan 2016\n\nKertas peperiksaan **BAP3072 Metodologi Penyelidikan** untuk persiapan kertas cadangan kajian ilmiah dan penulisan akademik.\n\n- **Kod Kursus:** BAP3072 · Metodologi Penyelidikan\n- **Saiz Fail PDF:** 204 KB (`208,545 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BAP3072`)\n\n## Pautan Nota Berkaitan\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
         },
         {
-          id: 'folder-papers-y4',
-          name: 'Year_4_Papers',
-          name_ar: 'أسئلة_السنة_الرابعة',
-          type: 'folder',
-          batch: 'Mansoura',
-          drive_url: DRIVE_PAST_PAPERS_URL,
-          children: [
+          "id": "folder-papers-bja2013",
+          "name": "BJA2013",
+          "name_ar": "BJA2013 · اللغة اليابانية ١",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "BJA2013",
+          "batch": "Qaysar / Mansoura",
+          "drive_file_id": "1Erkn40-rEnTDDf1_21jJ7E9tszUGswcR",
+          "drive_url": "https://drive.google.com/drive/folders/1Erkn40-rEnTDDf1_21jJ7E9tszUGswcR",
+          "children": [
             {
-              id: 'paper-stilistik-hadis-2025',
-              name: 'PAST_YEAR_BAS4813_Stilistik_Hadis_2025_2026.pdf',
-              title: 'Past Year Paper: BAS4813 Stilistik Hadis (Sem 1 2025/2026)',
-              title_ar: 'أسئلة السنوات الماضية: الأسلوبية في الحديث (٢٠٢٥/٢٠٢٦)',
-              type: 'file',
-              kind: 'past_paper',
-              batch: 'Mansoura',
-              subject: 'BAS4813 · Stilistik Hadis',
-              semester: 'Semester 7',
-              tags: ['past-paper', 'stilistik', 'mansoura', 'exam'],
-              links: ['note-stilistik-hadis'],
-              wikiLinks: ["Stilistik Hadis: Analisis Uslubiyyah dalam Jawami' al-Kalim"],
-              summary_md: [
-                '# Past Year Paper — BAS4813 Stilistik Hadis',
-                '',
-                '- **Fokus Kajian Teks:** Analisis fonologi, pengulangan kata (*al-Takrar*), dan perbandingan struktur *al-Tashbih al-Nabawi* dalam hadis pilihan Sahih al-Bukhari.',
-                '',
-                "Rujuk nota ulang kaji: [[Stilistik Hadis: Analisis Uslubiyyah dalam Jawami' al-Kalim]].",
-              ].join('\n'),
-              uploaded_by_name: 'NSI Admin',
-              updated_at: '2026-12-09',
-              drive_file_id: '',
-              drive_url: DRIVE_PAST_PAPERS_URL,
+              "id": "pdf-10sVTx1WLW",
+              "drive_file_id": "10sVTx1WLWzI_0OgMF64KVqVg2dCWfsVa",
+              "drive_url": "https://drive.google.com/file/d/10sVTx1WLWzI_0OgMF64KVqVg2dCWfsVa/view",
+              "preview_url": "https://drive.google.com/file/d/10sVTx1WLWzI_0OgMF64KVqVg2dCWfsVa/preview",
+              "name": "BJA2013 - Japanese Language I (1).pdf",
+              "title": "BJA2013 - Japanese Language I (1)",
+              "title_ar": "امتحان سابق: BJA2013 · اللغة اليابانية ١ — (1)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BJA2013 · Bahasa Jepun I",
+              "subjectCode": "BJA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 1468200,
+              "tags": [
+                "past-paper",
+                "bja2013",
+                "japanese",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BJA2013 - Japanese Language I (1)\n\nKertas soalan peperiksaan **BJA2013 Bahasa Jepun I** (Japanese Language I) bagi trek elektif bahasa asing.\n\n- **Kod Kursus:** BJA2013 · Bahasa Jepun I\n- **Saiz Fail PDF:** 1.40 MB (`1,468,200 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BJA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
             },
             {
-              id: 'paper-melayu-islam-2025',
-              name: 'PAST_YEAR_BAS4633_Sastera_Melayu_Islam_2025_2026.pdf',
-              title: 'Past Year Paper: BAS4633 Sastera Melayu Islam (Sem 1 2025/2026)',
-              title_ar: 'أسئلة السنوات الماضية: الأدب الملايوي الإسلامي (٢٠٢٥/٢٠٢٦)',
-              type: 'file',
-              kind: 'past_paper',
-              batch: 'Mansoura',
-              subject: 'BAS4633 · Sastera Melayu Islam',
-              semester: 'Semester 7',
-              tags: ['past-paper', 'sastera-melayu-islam', 'mansoura', 'exam'],
-              links: ['note-melayu-islam'],
-              wikiLinks: ['Sastera Melayu Islam: Hamzah Fansuri, Hikayat & Syair Sufi'],
-              summary_md: [
-                '# Past Year Paper — BAS4633 Sastera Melayu Islam',
-                '',
-                '- **Fokus Esei:** Unsur tauhid dan simbolisme tasawuf dalam syair Hamzah Fansuri serta pengaruh kesusasteraan Parsi-Arab ke atas hikayat Melayu Islam.',
-                '',
-                'Rujuk nota ulang kaji: [[Sastera Melayu Islam: Hamzah Fansuri, Hikayat & Syair Sufi]].',
-              ].join('\n'),
-              uploaded_by_name: 'NSI Admin',
-              updated_at: '2026-12-10',
-              drive_file_id: '',
-              drive_url: DRIVE_PAST_PAPERS_URL,
+              "id": "pdf-1HnBOhnCME",
+              "drive_file_id": "1HnBOhnCMEmnw5aUb4Rg1j6Dp7H-guTNm",
+              "drive_url": "https://drive.google.com/file/d/1HnBOhnCMEmnw5aUb4Rg1j6Dp7H-guTNm/view",
+              "preview_url": "https://drive.google.com/file/d/1HnBOhnCMEmnw5aUb4Rg1j6Dp7H-guTNm/preview",
+              "name": "BJA2013 - Japanese Language I.pdf",
+              "title": "BJA2013 - Japanese Language I",
+              "title_ar": "امتحان سابق: BJA2013 · اللغة اليابانية ١",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BJA2013 · Bahasa Jepun I",
+              "subjectCode": "BJA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 1382602,
+              "tags": [
+                "past-paper",
+                "bja2013",
+                "japanese",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BJA2013 - Japanese Language I\n\nKertas soalan peperiksaan **BJA2013 Bahasa Jepun I** (Japanese Language I) bagi trek elektif bahasa asing.\n\n- **Kod Kursus:** BJA2013 · Bahasa Jepun I\n- **Saiz Fail PDF:** 1.32 MB (`1,382,602 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BJA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
             },
-          ],
+            {
+              "id": "pdf-1xmebVAg6m",
+              "drive_file_id": "1xmebVAg6myItXGfqsIosTqcvAYgflC5T",
+              "drive_url": "https://drive.google.com/file/d/1xmebVAg6myItXGfqsIosTqcvAYgflC5T/view",
+              "preview_url": "https://drive.google.com/file/d/1xmebVAg6myItXGfqsIosTqcvAYgflC5T/preview",
+              "name": "BJA2013 Japanese Language I.pdf",
+              "title": "BJA2013 Japanese Language I",
+              "title_ar": "امتحان سابق: BJA2013 · اللغة اليابانية ١ — نسخة أ",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BJA2013 · Bahasa Jepun I",
+              "subjectCode": "BJA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 1747988,
+              "tags": [
+                "past-paper",
+                "bja2013",
+                "japanese",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BJA2013 Japanese Language I\n\nKertas soalan peperiksaan **BJA2013 Bahasa Jepun I** (Japanese Language I) bagi trek elektif bahasa asing.\n\n- **Kod Kursus:** BJA2013 · Bahasa Jepun I\n- **Saiz Fail PDF:** 1.67 MB (`1,747,988 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BJA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
         },
+        {
+          "id": "folder-papers-bja2023",
+          "name": "BJA2023",
+          "name_ar": "BJA2023 · اللغة اليابانية ٢",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "BJA2023",
+          "batch": "Qaysar / Mansoura",
+          "drive_file_id": "1MTTXEgByrX3tL5_vGUk-EtkraznaxIlB",
+          "drive_url": "https://drive.google.com/drive/folders/1MTTXEgByrX3tL5_vGUk-EtkraznaxIlB",
+          "children": [
+            {
+              "id": "pdf-1NM--CYOYt",
+              "drive_file_id": "1NM--CYOYtgE6O8fDIft0zOUnDWGJ1Cpb",
+              "drive_url": "https://drive.google.com/file/d/1NM--CYOYtgE6O8fDIft0zOUnDWGJ1Cpb/view",
+              "preview_url": "https://drive.google.com/file/d/1NM--CYOYtgE6O8fDIft0zOUnDWGJ1Cpb/preview",
+              "name": "BJA2023 - Bahasa Jepun II.pdf",
+              "title": "BJA2023 - Bahasa Jepun II",
+              "title_ar": "امتحان سابق: BJA2023 · اللغة اليابانية ٢",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BJA2023 · Bahasa Jepun II",
+              "subjectCode": "BJA2023",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 1627770,
+              "tags": [
+                "past-paper",
+                "bja2023",
+                "japanese",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BJA2023 - Bahasa Jepun II\n\nKertas soalan peperiksaan **BJA2023 Bahasa Jepun II** untuk tahap lanjutan elektif bahasa asing.\n\n- **Kod Kursus:** BJA2023 · Bahasa Jepun II\n- **Saiz Fail PDF:** 1.55 MB (`1,627,770 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BJA2023`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
+        },
+        {
+          "id": "folder-papers-bma2013",
+          "name": "BMA2013",
+          "name_ar": "BMA2013 · اللغة الصينية (الماندرين) ١",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "BMA2013",
+          "batch": "Qaysar / Mansoura",
+          "drive_file_id": "1_GWtPnfUekV_2nN6jP8xHDultXhBuJhr",
+          "drive_url": "https://drive.google.com/drive/folders/1_GWtPnfUekV_2nN6jP8xHDultXhBuJhr",
+          "children": [
+            {
+              "id": "pdf-1zKuWqJzZT",
+              "drive_file_id": "1zKuWqJzZT0BL43buJwSryzVNe_g8-k8R",
+              "drive_url": "https://drive.google.com/file/d/1zKuWqJzZT0BL43buJwSryzVNe_g8-k8R/view",
+              "preview_url": "https://drive.google.com/file/d/1zKuWqJzZT0BL43buJwSryzVNe_g8-k8R/preview",
+              "name": "BMA2013 - Bahasa Mandarin 1.pdf",
+              "title": "BMA2013 - Bahasa Mandarin 1",
+              "title_ar": "امتحان سابق: BMA2013 · اللغة الصينية (الماندرين) ١ — نسخة ١",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2013 · Bahasa Mandarin I",
+              "subjectCode": "BMA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 64951,
+              "tags": [
+                "past-paper",
+                "bma2013",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2013 - Bahasa Mandarin 1\n\nHimpunan kertas peperiksaan **BMA2013 Bahasa Mandarin I** merangkumi fonetik pinyin, kosa kata asas, dan dialog harian.\n\n- **Kod Kursus:** BMA2013 · Bahasa Mandarin I\n- **Saiz Fail PDF:** 63 KB (`64,951 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1xcU5yICVa",
+              "drive_file_id": "1xcU5yICVacJbLZxNnMJLc7SULZvidnLT",
+              "drive_url": "https://drive.google.com/file/d/1xcU5yICVacJbLZxNnMJLc7SULZvidnLT/view",
+              "preview_url": "https://drive.google.com/file/d/1xcU5yICVacJbLZxNnMJLc7SULZvidnLT/preview",
+              "name": "BMA2013 - Bahasa Mandarin I (1).pdf",
+              "title": "BMA2013 - Bahasa Mandarin I (1)",
+              "title_ar": "امتحان سابق: BMA2013 · اللغة الصينية (الماندرين) ١ — (1)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2013 · Bahasa Mandarin I",
+              "subjectCode": "BMA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 1635217,
+              "tags": [
+                "past-paper",
+                "bma2013",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2013 - Bahasa Mandarin I (1)\n\nHimpunan kertas peperiksaan **BMA2013 Bahasa Mandarin I** merangkumi fonetik pinyin, kosa kata asas, dan dialog harian.\n\n- **Kod Kursus:** BMA2013 · Bahasa Mandarin I\n- **Saiz Fail PDF:** 1.56 MB (`1,635,217 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-11c53TW0mZ",
+              "drive_file_id": "11c53TW0mZeBiEmz9isE_1LoxheFsAWRl",
+              "drive_url": "https://drive.google.com/file/d/11c53TW0mZeBiEmz9isE_1LoxheFsAWRl/view",
+              "preview_url": "https://drive.google.com/file/d/11c53TW0mZeBiEmz9isE_1LoxheFsAWRl/preview",
+              "name": "BMA2013 - Bahasa Mandarin I (2).pdf",
+              "title": "BMA2013 - Bahasa Mandarin I (2)",
+              "title_ar": "امتحان سابق: BMA2013 · اللغة الصينية (الماندرين) ١ — (2)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2013 · Bahasa Mandarin I",
+              "subjectCode": "BMA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 1671216,
+              "tags": [
+                "past-paper",
+                "bma2013",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2013 - Bahasa Mandarin I (2)\n\nHimpunan kertas peperiksaan **BMA2013 Bahasa Mandarin I** merangkumi fonetik pinyin, kosa kata asas, dan dialog harian.\n\n- **Kod Kursus:** BMA2013 · Bahasa Mandarin I\n- **Saiz Fail PDF:** 1.59 MB (`1,671,216 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-166i8rLFlx",
+              "drive_file_id": "166i8rLFlxoF91pR-voKtE_XsyJ7NxI9u",
+              "drive_url": "https://drive.google.com/file/d/166i8rLFlxoF91pR-voKtE_XsyJ7NxI9u/view",
+              "preview_url": "https://drive.google.com/file/d/166i8rLFlxoF91pR-voKtE_XsyJ7NxI9u/preview",
+              "name": "BMA2013 - Bahasa Mandarin I.pdf",
+              "title": "BMA2013 - Bahasa Mandarin I",
+              "title_ar": "امتحان سابق: BMA2013 · اللغة الصينية (الماندرين) ١",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2013 · Bahasa Mandarin I",
+              "subjectCode": "BMA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 68662,
+              "tags": [
+                "past-paper",
+                "bma2013",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2013 - Bahasa Mandarin I\n\nHimpunan kertas peperiksaan **BMA2013 Bahasa Mandarin I** merangkumi fonetik pinyin, kosa kata asas, dan dialog harian.\n\n- **Kod Kursus:** BMA2013 · Bahasa Mandarin I\n- **Saiz Fail PDF:** 67 KB (`68,662 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1qqKBEfoEq",
+              "drive_file_id": "1qqKBEfoEqWL6S0Vlh667ANZwG75oXNfx",
+              "drive_url": "https://drive.google.com/file/d/1qqKBEfoEqWL6S0Vlh667ANZwG75oXNfx/view",
+              "preview_url": "https://drive.google.com/file/d/1qqKBEfoEqWL6S0Vlh667ANZwG75oXNfx/preview",
+              "name": "BMA2013 - Bahasa Mandarin i (3).pdf",
+              "title": "BMA2013 - Bahasa Mandarin i (3)",
+              "title_ar": "امتحان سابق: BMA2013 · اللغة الصينية (الماندرين) ١ — (3)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2013 · Bahasa Mandarin I",
+              "subjectCode": "BMA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 55946,
+              "tags": [
+                "past-paper",
+                "bma2013",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2013 - Bahasa Mandarin i (3)\n\nHimpunan kertas peperiksaan **BMA2013 Bahasa Mandarin I** merangkumi fonetik pinyin, kosa kata asas, dan dialog harian.\n\n- **Kod Kursus:** BMA2013 · Bahasa Mandarin I\n- **Saiz Fail PDF:** 55 KB (`55,946 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-14HcyhMy8T",
+              "drive_file_id": "14HcyhMy8TAfgNdpiYb5OjhT7AxDY8Oe0",
+              "drive_url": "https://drive.google.com/file/d/14HcyhMy8TAfgNdpiYb5OjhT7AxDY8Oe0/view",
+              "preview_url": "https://drive.google.com/file/d/14HcyhMy8TAfgNdpiYb5OjhT7AxDY8Oe0/preview",
+              "name": "BMA2013 - Bahasa Mandarin i (4).pdf",
+              "title": "BMA2013 - Bahasa Mandarin i (4)",
+              "title_ar": "امتحان سابق: BMA2013 · اللغة الصينية (الماندرين) ١ — (4)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2013 · Bahasa Mandarin I",
+              "subjectCode": "BMA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 89069,
+              "tags": [
+                "past-paper",
+                "bma2013",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2013 - Bahasa Mandarin i (4)\n\nHimpunan kertas peperiksaan **BMA2013 Bahasa Mandarin I** merangkumi fonetik pinyin, kosa kata asas, dan dialog harian.\n\n- **Kod Kursus:** BMA2013 · Bahasa Mandarin I\n- **Saiz Fail PDF:** 87 KB (`89,069 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1RnI1fuBW4",
+              "drive_file_id": "1RnI1fuBW4q9BFfhz2KuGg7Zkx-o6AW0E",
+              "drive_url": "https://drive.google.com/file/d/1RnI1fuBW4q9BFfhz2KuGg7Zkx-o6AW0E/view",
+              "preview_url": "https://drive.google.com/file/d/1RnI1fuBW4q9BFfhz2KuGg7Zkx-o6AW0E/preview",
+              "name": "BMA2013 Mandarin I.pdf",
+              "title": "BMA2013 Mandarin I",
+              "title_ar": "امتحان سابق: BMA2013 · اللغة الصينية (الماندرين) ١ — نسخة أ",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2013 · Bahasa Mandarin I",
+              "subjectCode": "BMA2013",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 1800822,
+              "tags": [
+                "past-paper",
+                "bma2013",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2013 Mandarin I\n\nHimpunan kertas peperiksaan **BMA2013 Bahasa Mandarin I** merangkumi fonetik pinyin, kosa kata asas, dan dialog harian.\n\n- **Kod Kursus:** BMA2013 · Bahasa Mandarin I\n- **Saiz Fail PDF:** 1.72 MB (`1,800,822 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2013`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
+        },
+        {
+          "id": "folder-papers-bma2023",
+          "name": "BMA2023",
+          "name_ar": "BMA2023 · اللغة الصينية (الماندرين) ٢",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "BMA2023",
+          "batch": "Qaysar / Mansoura",
+          "drive_file_id": "1Xxj82THTldWLwbRh-kkA3K_kzq6_mSoI",
+          "drive_url": "https://drive.google.com/drive/folders/1Xxj82THTldWLwbRh-kkA3K_kzq6_mSoI",
+          "children": [
+            {
+              "id": "pdf-1PYQIBpcBr",
+              "drive_file_id": "1PYQIBpcBrNZ84kh5fcoq0_My3KFAwurT",
+              "drive_url": "https://drive.google.com/file/d/1PYQIBpcBrNZ84kh5fcoq0_My3KFAwurT/view",
+              "preview_url": "https://drive.google.com/file/d/1PYQIBpcBrNZ84kh5fcoq0_My3KFAwurT/preview",
+              "name": "BMA2023 - Bahasa Mandarin II.pdf",
+              "title": "BMA2023 - Bahasa Mandarin II",
+              "title_ar": "امتحان سابق: BMA2023 · اللغة الصينية (الماندرين) ٢",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2023 · Bahasa Mandarin II",
+              "subjectCode": "BMA2023",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 128508,
+              "tags": [
+                "past-paper",
+                "bma2023",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2023 - Bahasa Mandarin II\n\nHimpunan kertas peperiksaan **BMA2023 Bahasa Mandarin II** bagi pengukuhan tatabahasa dan pemahaman teks Mandarin.\n\n- **Kod Kursus:** BMA2023 · Bahasa Mandarin II\n- **Saiz Fail PDF:** 125 KB (`128,508 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2023`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1fGp3n2QrY",
+              "drive_file_id": "1fGp3n2QrYOH-Hj6BYDEZfyGE7iwfUtkW",
+              "drive_url": "https://drive.google.com/file/d/1fGp3n2QrYOH-Hj6BYDEZfyGE7iwfUtkW/view",
+              "preview_url": "https://drive.google.com/file/d/1fGp3n2QrYOH-Hj6BYDEZfyGE7iwfUtkW/preview",
+              "name": "BMA2023 - Bahasa Mandarin ii (1).pdf",
+              "title": "BMA2023 - Bahasa Mandarin ii (1)",
+              "title_ar": "امتحان سابق: BMA2023 · اللغة الصينية (الماندرين) ٢ — (1)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2023 · Bahasa Mandarin II",
+              "subjectCode": "BMA2023",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 175107,
+              "tags": [
+                "past-paper",
+                "bma2023",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2023 - Bahasa Mandarin ii (1)\n\nHimpunan kertas peperiksaan **BMA2023 Bahasa Mandarin II** bagi pengukuhan tatabahasa dan pemahaman teks Mandarin.\n\n- **Kod Kursus:** BMA2023 · Bahasa Mandarin II\n- **Saiz Fail PDF:** 171 KB (`175,107 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2023`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1anGVMKo02",
+              "drive_file_id": "1anGVMKo025DOsuZgQY4NxFB-shf8pMX-",
+              "drive_url": "https://drive.google.com/file/d/1anGVMKo025DOsuZgQY4NxFB-shf8pMX-/view",
+              "preview_url": "https://drive.google.com/file/d/1anGVMKo025DOsuZgQY4NxFB-shf8pMX-/preview",
+              "name": "BMA2023 - Mandarin II (1).pdf",
+              "title": "BMA2023 - Mandarin II (1)",
+              "title_ar": "امتحان سابق: BMA2023 · اللغة الصينية (الماندرين) ٢ — (1)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2023 · Bahasa Mandarin II",
+              "subjectCode": "BMA2023",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 1376651,
+              "tags": [
+                "past-paper",
+                "bma2023",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2023 - Mandarin II (1)\n\nHimpunan kertas peperiksaan **BMA2023 Bahasa Mandarin II** bagi pengukuhan tatabahasa dan pemahaman teks Mandarin.\n\n- **Kod Kursus:** BMA2023 · Bahasa Mandarin II\n- **Saiz Fail PDF:** 1.31 MB (`1,376,651 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2023`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1P8FiamfY1",
+              "drive_file_id": "1P8FiamfY1pRzB0nnV4yO4z41wPDeXXld",
+              "drive_url": "https://drive.google.com/file/d/1P8FiamfY1pRzB0nnV4yO4z41wPDeXXld/view",
+              "preview_url": "https://drive.google.com/file/d/1P8FiamfY1pRzB0nnV4yO4z41wPDeXXld/preview",
+              "name": "BMA2023 - Mandarin II (2).pdf",
+              "title": "BMA2023 - Mandarin II (2)",
+              "title_ar": "امتحان سابق: BMA2023 · اللغة الصينية (الماندرين) ٢ — (2)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2023 · Bahasa Mandarin II",
+              "subjectCode": "BMA2023",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 1385511,
+              "tags": [
+                "past-paper",
+                "bma2023",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2023 - Mandarin II (2)\n\nHimpunan kertas peperiksaan **BMA2023 Bahasa Mandarin II** bagi pengukuhan tatabahasa dan pemahaman teks Mandarin.\n\n- **Kod Kursus:** BMA2023 · Bahasa Mandarin II\n- **Saiz Fail PDF:** 1.32 MB (`1,385,511 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2023`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1EjRFBAkqp",
+              "drive_file_id": "1EjRFBAkqpKqbBKZ67Y5KoDnOfIAv4RH7",
+              "drive_url": "https://drive.google.com/file/d/1EjRFBAkqpKqbBKZ67Y5KoDnOfIAv4RH7/view",
+              "preview_url": "https://drive.google.com/file/d/1EjRFBAkqpKqbBKZ67Y5KoDnOfIAv4RH7/preview",
+              "name": "BMA2023 - Mandarin II.pdf",
+              "title": "BMA2023 - Mandarin II",
+              "title_ar": "امتحان سابق: BMA2023 · اللغة الصينية (الماندرين) ٢ — نسخة ب",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "BMA2023 · Bahasa Mandarin II",
+              "subjectCode": "BMA2023",
+              "batch": "Qaysar / Mansoura",
+              "semester": "Elective (EP)",
+              "sizeBytes": 2784331,
+              "tags": [
+                "past-paper",
+                "bma2023",
+                "mandarin",
+                "elektif",
+                "bahasa-asing"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-fiqh-bahasa"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib"
+              ],
+              "summary_md": "# BMA2023 - Mandarin II\n\nHimpunan kertas peperiksaan **BMA2023 Bahasa Mandarin II** bagi pengukuhan tatabahasa dan pemahaman teks Mandarin.\n\n- **Kod Kursus:** BMA2023 · Bahasa Mandarin II\n- **Saiz Fail PDF:** 2.66 MB (`2,784,331 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/BMA2023`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Fiqh Bahasa: Isytiqaq, Taraduf, Mushtarak & Ta'rib]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
+        },
+        {
+          "id": "folder-papers-sks1362",
+          "name": "SKS1362",
+          "name_ar": "SKS1362 · تكنولوجيا المعلومات والاتصالات",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "SKS1362",
+          "batch": "Ihtiyat",
+          "drive_file_id": "1QEWsZs-ydkWUoBT_R_5Np6NIeFPFuyUc",
+          "drive_url": "https://drive.google.com/drive/folders/1QEWsZs-ydkWUoBT_R_5Np6NIeFPFuyUc",
+          "children": [
+            {
+              "id": "pdf-1fArOKTYo3",
+              "drive_file_id": "1fArOKTYo30y3Ak5hTlcojqewzjBLAo6b",
+              "drive_url": "https://drive.google.com/file/d/1fArOKTYo30y3Ak5hTlcojqewzjBLAo6b/view",
+              "preview_url": "https://drive.google.com/file/d/1fArOKTYo30y3Ak5hTlcojqewzjBLAo6b/preview",
+              "name": "SKS1362 - Information & Communication Technology (1).pdf",
+              "title": "SKS1362 - Information & Communication Technology (1)",
+              "title_ar": "امتحان سابق: SKS1362 · تكنولوجيا المعلومات والاتصالات — (1)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "SKS1362 · Teknologi Maklumat & Komunikasi (ICT)",
+              "subjectCode": "SKS1362",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 2619407,
+              "tags": [
+                "past-paper",
+                "sks1362",
+                "ict",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-nahu1-irab"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"
+              ],
+              "summary_md": "# SKS1362 - Information & Communication Technology (1)\n\nKoleksi soalan tahun lepas **SKS1362 Information & Communication Technology (ICT)** bagi kursus teras fakulti Tahun 1.\n\n- **Kod Kursus:** SKS1362 · Teknologi Maklumat & Komunikasi (ICT)\n- **Saiz Fail PDF:** 2.50 MB (`2,619,407 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/SKS1362`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1C1y1Va1zh",
+              "drive_file_id": "1C1y1Va1zh91py2c7Fm44Y4GoOtqp9554",
+              "drive_url": "https://drive.google.com/file/d/1C1y1Va1zh91py2c7Fm44Y4GoOtqp9554/view",
+              "preview_url": "https://drive.google.com/file/d/1C1y1Va1zh91py2c7Fm44Y4GoOtqp9554/preview",
+              "name": "SKS1362 - Information & Communication Technology (2).pdf",
+              "title": "SKS1362 - Information & Communication Technology (2)",
+              "title_ar": "امتحان سابق: SKS1362 · تكنولوجيا المعلومات والاتصالات — (2)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "SKS1362 · Teknologi Maklumat & Komunikasi (ICT)",
+              "subjectCode": "SKS1362",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 95324,
+              "tags": [
+                "past-paper",
+                "sks1362",
+                "ict",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-nahu1-irab"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"
+              ],
+              "summary_md": "# SKS1362 - Information & Communication Technology (2)\n\nKoleksi soalan tahun lepas **SKS1362 Information & Communication Technology (ICT)** bagi kursus teras fakulti Tahun 1.\n\n- **Kod Kursus:** SKS1362 · Teknologi Maklumat & Komunikasi (ICT)\n- **Saiz Fail PDF:** 93 KB (`95,324 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/SKS1362`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1A-Zq8Htwu",
+              "drive_file_id": "1A-Zq8Htwur9wEsNoqtYt0WOEPhdPrF9I",
+              "drive_url": "https://drive.google.com/file/d/1A-Zq8Htwur9wEsNoqtYt0WOEPhdPrF9I/view",
+              "preview_url": "https://drive.google.com/file/d/1A-Zq8Htwur9wEsNoqtYt0WOEPhdPrF9I/preview",
+              "name": "SKS1362 - Information & Communication Technology (3).pdf",
+              "title": "SKS1362 - Information & Communication Technology (3)",
+              "title_ar": "امتحان سابق: SKS1362 · تكنولوجيا المعلومات والاتصالات — (3)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "SKS1362 · Teknologi Maklumat & Komunikasi (ICT)",
+              "subjectCode": "SKS1362",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 106484,
+              "tags": [
+                "past-paper",
+                "sks1362",
+                "ict",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-nahu1-irab"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"
+              ],
+              "summary_md": "# SKS1362 - Information & Communication Technology (3)\n\nKoleksi soalan tahun lepas **SKS1362 Information & Communication Technology (ICT)** bagi kursus teras fakulti Tahun 1.\n\n- **Kod Kursus:** SKS1362 · Teknologi Maklumat & Komunikasi (ICT)\n- **Saiz Fail PDF:** 104 KB (`106,484 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/SKS1362`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1Kc-xiv90T",
+              "drive_file_id": "1Kc-xiv90Tqcx2TSRb2yqHM2eN47TLBvh",
+              "drive_url": "https://drive.google.com/file/d/1Kc-xiv90Tqcx2TSRb2yqHM2eN47TLBvh/view",
+              "preview_url": "https://drive.google.com/file/d/1Kc-xiv90Tqcx2TSRb2yqHM2eN47TLBvh/preview",
+              "name": "SKS1362 - Information & Communication Technology (4).pdf",
+              "title": "SKS1362 - Information & Communication Technology (4)",
+              "title_ar": "امتحان سابق: SKS1362 · تكنولوجيا المعلومات والاتصالات — (4)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "SKS1362 · Teknologi Maklumat & Komunikasi (ICT)",
+              "subjectCode": "SKS1362",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 227238,
+              "tags": [
+                "past-paper",
+                "sks1362",
+                "ict",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-nahu1-irab"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"
+              ],
+              "summary_md": "# SKS1362 - Information & Communication Technology (4)\n\nKoleksi soalan tahun lepas **SKS1362 Information & Communication Technology (ICT)** bagi kursus teras fakulti Tahun 1.\n\n- **Kod Kursus:** SKS1362 · Teknologi Maklumat & Komunikasi (ICT)\n- **Saiz Fail PDF:** 222 KB (`227,238 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/SKS1362`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1RWJkBXHwf",
+              "drive_file_id": "1RWJkBXHwf9UJcTYWphFw8fENKDZ02JWZ",
+              "drive_url": "https://drive.google.com/file/d/1RWJkBXHwf9UJcTYWphFw8fENKDZ02JWZ/view",
+              "preview_url": "https://drive.google.com/file/d/1RWJkBXHwf9UJcTYWphFw8fENKDZ02JWZ/preview",
+              "name": "SKS1362 - Information & Communication Technology.pdf",
+              "title": "SKS1362 - Information & Communication Technology",
+              "title_ar": "امتحان سابق: SKS1362 · تكنولوجيا المعلومات والاتصالات",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "SKS1362 · Teknologi Maklumat & Komunikasi (ICT)",
+              "subjectCode": "SKS1362",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 85488,
+              "tags": [
+                "past-paper",
+                "sks1362",
+                "ict",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-nahu1-irab"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"
+              ],
+              "summary_md": "# SKS1362 - Information & Communication Technology\n\nKoleksi soalan tahun lepas **SKS1362 Information & Communication Technology (ICT)** bagi kursus teras fakulti Tahun 1.\n\n- **Kod Kursus:** SKS1362 · Teknologi Maklumat & Komunikasi (ICT)\n- **Saiz Fail PDF:** 83 KB (`85,488 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/SKS1362`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1t29cDxSsT",
+              "drive_file_id": "1t29cDxSsT5hdLfDLVuUvld5alUlgJiZZ",
+              "drive_url": "https://drive.google.com/file/d/1t29cDxSsT5hdLfDLVuUvld5alUlgJiZZ/view",
+              "preview_url": "https://drive.google.com/file/d/1t29cDxSsT5hdLfDLVuUvld5alUlgJiZZ/preview",
+              "name": "SKS1362 - Information And Communication Technology (1).pdf",
+              "title": "SKS1362 - Information And Communication Technology (1)",
+              "title_ar": "امتحان سابق: SKS1362 · تكنولوجيا المعلومات والاتصالات — (1)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "SKS1362 · Teknologi Maklumat & Komunikasi (ICT)",
+              "subjectCode": "SKS1362",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 2427457,
+              "tags": [
+                "past-paper",
+                "sks1362",
+                "ict",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-nahu1-irab"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"
+              ],
+              "summary_md": "# SKS1362 - Information And Communication Technology (1)\n\nKoleksi soalan tahun lepas **SKS1362 Information & Communication Technology (ICT)** bagi kursus teras fakulti Tahun 1.\n\n- **Kod Kursus:** SKS1362 · Teknologi Maklumat & Komunikasi (ICT)\n- **Saiz Fail PDF:** 2.32 MB (`2,427,457 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/SKS1362`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1bXip2-0q3",
+              "drive_file_id": "1bXip2-0q3N-WBINQtV8QWqyaC2bfrUyK",
+              "drive_url": "https://drive.google.com/file/d/1bXip2-0q3N-WBINQtV8QWqyaC2bfrUyK/view",
+              "preview_url": "https://drive.google.com/file/d/1bXip2-0q3N-WBINQtV8QWqyaC2bfrUyK/preview",
+              "name": "SKS1362 - Information And Communication Technology (2).pdf",
+              "title": "SKS1362 - Information And Communication Technology (2)",
+              "title_ar": "امتحان سابق: SKS1362 · تكنولوجيا المعلومات والاتصالات — (2)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "SKS1362 · Teknologi Maklumat & Komunikasi (ICT)",
+              "subjectCode": "SKS1362",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 104220,
+              "tags": [
+                "past-paper",
+                "sks1362",
+                "ict",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-nahu1-irab"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"
+              ],
+              "summary_md": "# SKS1362 - Information And Communication Technology (2)\n\nKoleksi soalan tahun lepas **SKS1362 Information & Communication Technology (ICT)** bagi kursus teras fakulti Tahun 1.\n\n- **Kod Kursus:** SKS1362 · Teknologi Maklumat & Komunikasi (ICT)\n- **Saiz Fail PDF:** 102 KB (`104,220 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/SKS1362`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1MO7z3OOjF",
+              "drive_file_id": "1MO7z3OOjF2PyNrC--9PIa14J3WMeSzvR",
+              "drive_url": "https://drive.google.com/file/d/1MO7z3OOjF2PyNrC--9PIa14J3WMeSzvR/view",
+              "preview_url": "https://drive.google.com/file/d/1MO7z3OOjF2PyNrC--9PIa14J3WMeSzvR/preview",
+              "name": "SKS1362 - Information And Communication Technology.pdf",
+              "title": "SKS1362 - Information And Communication Technology",
+              "title_ar": "امتحان سابق: SKS1362 · تكنولوجيا المعلومات والاتصالات — نسخة ٢",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "SKS1362 · Teknologi Maklumat & Komunikasi (ICT)",
+              "subjectCode": "SKS1362",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 2622293,
+              "tags": [
+                "past-paper",
+                "sks1362",
+                "ict",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-nahu1-irab"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"
+              ],
+              "summary_md": "# SKS1362 - Information And Communication Technology\n\nKoleksi soalan tahun lepas **SKS1362 Information & Communication Technology (ICT)** bagi kursus teras fakulti Tahun 1.\n\n- **Kod Kursus:** SKS1362 · Teknologi Maklumat & Komunikasi (ICT)\n- **Saiz Fail PDF:** 2.50 MB (`2,622,293 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/SKS1362`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1v4xwd-3da",
+              "drive_file_id": "1v4xwd-3daD6urqjq5Zoo3l-zj6zwH5sO",
+              "drive_url": "https://drive.google.com/file/d/1v4xwd-3daD6urqjq5Zoo3l-zj6zwH5sO/view",
+              "preview_url": "https://drive.google.com/file/d/1v4xwd-3daD6urqjq5Zoo3l-zj6zwH5sO/preview",
+              "name": "SKS1362_Information_And_Communication.pdf",
+              "title": "SKS1362_Information_And_Communication",
+              "title_ar": "امتحان سابق: SKS1362 · تكنولوجيا المعلومات والاتصالات — نسخة ٣",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "SKS1362 · Teknologi Maklumat & Komunikasi (ICT)",
+              "subjectCode": "SKS1362",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 2442593,
+              "tags": [
+                "past-paper",
+                "sks1362",
+                "ict",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-perkamusan-mujam",
+                "note-nahu1-irab"
+              ],
+              "wikiLinks": [
+                "Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah",
+                "Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah"
+              ],
+              "summary_md": "# SKS1362_Information_And_Communication\n\nKoleksi soalan tahun lepas **SKS1362 Information & Communication Technology (ICT)** bagi kursus teras fakulti Tahun 1.\n\n- **Kod Kursus:** SKS1362 · Teknologi Maklumat & Komunikasi (ICT)\n- **Saiz Fail PDF:** 2.33 MB (`2,442,593 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/SKS1362`)\n\n## Pautan Nota Berkaitan\n- [[Perkamusan Arab: Manahij al-Ma'ajim al-Arabiyyah]]\n- [[Nahu I: I'rab al-Ism & Alamat Asliyyah / Far'iyyah]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
+        },
+        {
+          "id": "folder-papers-ute1012",
+          "name": "UTE1012",
+          "name_ar": "UTE1012 · العلاقات العرقية",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "UTE1012",
+          "batch": "Ihtiyat",
+          "drive_file_id": "1YfeaWsZZ-QeHYyoV2OYFGxc5w9SgKXEz",
+          "drive_url": "https://drive.google.com/drive/folders/1YfeaWsZZ-QeHYyoV2OYFGxc5w9SgKXEz",
+          "children": [
+            {
+              "id": "pdf-1KnHiwucfv",
+              "drive_file_id": "1KnHiwucfvW_amHHvElxxJqiStnPIT6lh",
+              "drive_url": "https://drive.google.com/file/d/1KnHiwucfvW_amHHvElxxJqiStnPIT6lh/view",
+              "preview_url": "https://drive.google.com/file/d/1KnHiwucfvW_amHHvElxxJqiStnPIT6lh/preview",
+              "name": "Hubungan Etnik - UTE1012 Kertas 2.pdf",
+              "title": "Hubungan Etnik - UTE1012 Kertas 2",
+              "title_ar": "امتحان سابق: UTE1012 · العلاقات العرقية — ورقة 2",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "UTE1012 · Hubungan Etnik",
+              "subjectCode": "UTE1012",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 170937,
+              "tags": [
+                "past-paper",
+                "ute1012",
+                "hubungan-etnik",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-melayu-islam",
+                "note-metode-sastera-islam"
+              ],
+              "wikiLinks": [
+                "Sastera Melayu Islam: Hamzah Fansuri, Hikayat & Syair Sufi",
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik"
+              ],
+              "summary_md": "# Hubungan Etnik - UTE1012 Kertas 2\n\nKertas soalan peperiksaan **UTE1012 Hubungan Etnik** meliputi keharmonian masyarakat majmuk dan kerangka kenegaraan Malaysia.\n\n- **Kod Kursus:** UTE1012 · Hubungan Etnik\n- **Saiz Fail PDF:** 167 KB (`170,937 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/UTE1012`)\n\n## Pautan Nota Berkaitan\n- [[Sastera Melayu Islam: Hamzah Fansuri, Hikayat & Syair Sufi]]\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1Pql1mTMiI",
+              "drive_file_id": "1Pql1mTMiIwmbYbYLvjZ-fxPiP_dzUFcY",
+              "drive_url": "https://drive.google.com/file/d/1Pql1mTMiIwmbYbYLvjZ-fxPiP_dzUFcY/view",
+              "preview_url": "https://drive.google.com/file/d/1Pql1mTMiIwmbYbYLvjZ-fxPiP_dzUFcY/preview",
+              "name": "Hubungan Etnik - UTE1012.pdf",
+              "title": "Hubungan Etnik - UTE1012",
+              "title_ar": "امتحان سابق: UTE1012 · العلاقات العرقية",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "UTE1012 · Hubungan Etnik",
+              "subjectCode": "UTE1012",
+              "batch": "Ihtiyat",
+              "semester": "Semester 1",
+              "sizeBytes": 223889,
+              "tags": [
+                "past-paper",
+                "ute1012",
+                "hubungan-etnik",
+                "ihtiyat",
+                "usim"
+              ],
+              "links": [
+                "note-melayu-islam",
+                "note-metode-sastera-islam"
+              ],
+              "wikiLinks": [
+                "Sastera Melayu Islam: Hamzah Fansuri, Hikayat & Syair Sufi",
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik"
+              ],
+              "summary_md": "# Hubungan Etnik - UTE1012\n\nKertas soalan peperiksaan **UTE1012 Hubungan Etnik** meliputi keharmonian masyarakat majmuk dan kerangka kenegaraan Malaysia.\n\n- **Kod Kursus:** UTE1012 · Hubungan Etnik\n- **Saiz Fail PDF:** 219 KB (`223,889 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/UTE1012`)\n\n## Pautan Nota Berkaitan\n- [[Sastera Melayu Islam: Hamzah Fansuri, Hikayat & Syair Sufi]]\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
+        },
+        {
+          "id": "folder-papers-utk2012",
+          "name": "UTK2012",
+          "name_ar": "UTK2012 · التفكير النقدي وحل المشكلات",
+          "type": "folder",
+          "folderKey": "PAST_PAPERS",
+          "subjectCode": "UTK2012",
+          "batch": "Adraa",
+          "drive_file_id": "1VGb8OKe7juanPdPA5-s9KMeI18ZJ1apd",
+          "drive_url": "https://drive.google.com/drive/folders/1VGb8OKe7juanPdPA5-s9KMeI18ZJ1apd",
+          "children": [
+            {
+              "id": "pdf-19IB4AwaR8",
+              "drive_file_id": "19IB4AwaR865Oim9Uab_vK47C1NNbV1Pd",
+              "drive_url": "https://drive.google.com/file/d/19IB4AwaR865Oim9Uab_vK47C1NNbV1Pd/view",
+              "preview_url": "https://drive.google.com/file/d/19IB4AwaR865Oim9Uab_vK47C1NNbV1Pd/preview",
+              "name": "UTK2012 - 20142015 CTPS JUN .pdf.pdf",
+              "title": "UTK2012 - 20142015 CTPS JUN",
+              "title_ar": "امتحان سابق: UTK2012 · التفكير النقدي وحل المشكلات — 20142015 CTPS JUN",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)",
+              "subjectCode": "UTK2012",
+              "batch": "Adraa",
+              "semester": "Semester 3",
+              "sizeBytes": 259735,
+              "tags": [
+                "past-paper",
+                "utk2012",
+                "ctps",
+                "adraa",
+                "usim"
+              ],
+              "links": [
+                "note-balaghah1-bayan",
+                "note-metode-sastera-islam"
+              ],
+              "wikiLinks": [
+                "Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)",
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik"
+              ],
+              "summary_md": "# UTK2012 - 20142015 CTPS JUN\n\nHimpunan kertas soalan peperiksaan **UTK2012 Critical Thinking & Problem Solving (CTPS)** merentasi beberapa sesi akademik.\n\n- **Kod Kursus:** UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)\n- **Saiz Fail PDF:** 254 KB (`259,735 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/UTK2012`)\n\n## Pautan Nota Berkaitan\n- [[Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)]]\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1WcuYgfCLi",
+              "drive_file_id": "1WcuYgfCLiqyZuTtCRmwgrBZCrHvPeWj0",
+              "drive_url": "https://drive.google.com/file/d/1WcuYgfCLiqyZuTtCRmwgrBZCrHvPeWj0/view",
+              "preview_url": "https://drive.google.com/file/d/1WcuYgfCLiqyZuTtCRmwgrBZCrHvPeWj0/preview",
+              "name": "UTK2012 - 20152016 CTPS JUN.pdf.pdf",
+              "title": "UTK2012 - 20152016 CTPS JUN",
+              "title_ar": "امتحان سابق: UTK2012 · التفكير النقدي وحل المشكلات — 20152016 CTPS JUN",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)",
+              "subjectCode": "UTK2012",
+              "batch": "Adraa",
+              "semester": "Semester 3",
+              "sizeBytes": 227979,
+              "tags": [
+                "past-paper",
+                "utk2012",
+                "ctps",
+                "adraa",
+                "usim"
+              ],
+              "links": [
+                "note-balaghah1-bayan",
+                "note-metode-sastera-islam"
+              ],
+              "wikiLinks": [
+                "Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)",
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik"
+              ],
+              "summary_md": "# UTK2012 - 20152016 CTPS JUN\n\nHimpunan kertas soalan peperiksaan **UTK2012 Critical Thinking & Problem Solving (CTPS)** merentasi beberapa sesi akademik.\n\n- **Kod Kursus:** UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)\n- **Saiz Fail PDF:** 223 KB (`227,979 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/UTK2012`)\n\n## Pautan Nota Berkaitan\n- [[Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)]]\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1WLnI9vPA9",
+              "drive_file_id": "1WLnI9vPA9CQAoNxiVtQKitazHnMMDSIH",
+              "drive_url": "https://drive.google.com/file/d/1WLnI9vPA9CQAoNxiVtQKitazHnMMDSIH/view",
+              "preview_url": "https://drive.google.com/file/d/1WLnI9vPA9CQAoNxiVtQKitazHnMMDSIH/preview",
+              "name": "UTK2012 - 20152016 CTPS Jan.pdf-4.pdf",
+              "title": "UTK2012 - 20152016 CTPS Jan -4",
+              "title_ar": "امتحان سابق: UTK2012 · التفكير النقدي وحل المشكلات — 20152016 CTPS Jan (4)",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)",
+              "subjectCode": "UTK2012",
+              "batch": "Adraa",
+              "semester": "Semester 3",
+              "sizeBytes": 207395,
+              "tags": [
+                "past-paper",
+                "utk2012",
+                "ctps",
+                "adraa",
+                "usim"
+              ],
+              "links": [
+                "note-balaghah1-bayan",
+                "note-metode-sastera-islam"
+              ],
+              "wikiLinks": [
+                "Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)",
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik"
+              ],
+              "summary_md": "# UTK2012 - 20152016 CTPS Jan -4\n\nHimpunan kertas soalan peperiksaan **UTK2012 Critical Thinking & Problem Solving (CTPS)** merentasi beberapa sesi akademik.\n\n- **Kod Kursus:** UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)\n- **Saiz Fail PDF:** 203 KB (`207,395 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/UTK2012`)\n\n## Pautan Nota Berkaitan\n- [[Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)]]\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1vRrYzfK4q",
+              "drive_file_id": "1vRrYzfK4qryognEvHqw_EWxnC5_vH8tO",
+              "drive_url": "https://drive.google.com/file/d/1vRrYzfK4qryognEvHqw_EWxnC5_vH8tO/view",
+              "preview_url": "https://drive.google.com/file/d/1vRrYzfK4qryognEvHqw_EWxnC5_vH8tO/preview",
+              "name": "UTK2012 CTPS SEM I 20122013.pdf",
+              "title": "UTK2012 CTPS SEM I 20122013",
+              "title_ar": "امتحان سابق: UTK2012 · التفكير النقدي وحل المشكلات — SEM I 20122013 نسخة أ",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)",
+              "subjectCode": "UTK2012",
+              "batch": "Adraa",
+              "semester": "Semester 3",
+              "sizeBytes": 981255,
+              "tags": [
+                "past-paper",
+                "utk2012",
+                "ctps",
+                "adraa",
+                "usim"
+              ],
+              "links": [
+                "note-balaghah1-bayan",
+                "note-metode-sastera-islam"
+              ],
+              "wikiLinks": [
+                "Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)",
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik"
+              ],
+              "summary_md": "# UTK2012 CTPS SEM I 20122013\n\nHimpunan kertas soalan peperiksaan **UTK2012 Critical Thinking & Problem Solving (CTPS)** merentasi beberapa sesi akademik.\n\n- **Kod Kursus:** UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)\n- **Saiz Fail PDF:** 958 KB (`981,255 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/UTK2012`)\n\n## Pautan Nota Berkaitan\n- [[Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)]]\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1-oAVnZnT-",
+              "drive_file_id": "1-oAVnZnT-Rzo6VMoUdr2jHYkJ1hT9_eu",
+              "drive_url": "https://drive.google.com/file/d/1-oAVnZnT-Rzo6VMoUdr2jHYkJ1hT9_eu/view",
+              "preview_url": "https://drive.google.com/file/d/1-oAVnZnT-Rzo6VMoUdr2jHYkJ1hT9_eu/preview",
+              "name": "UTK2012 CTPS SEM I 20132014.pdf",
+              "title": "UTK2012 CTPS SEM I 20132014",
+              "title_ar": "امتحان سابق: UTK2012 · التفكير النقدي وحل المشكلات — SEM I 20132014 نسخة أ",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)",
+              "subjectCode": "UTK2012",
+              "batch": "Adraa",
+              "semester": "Semester 3",
+              "sizeBytes": 1593948,
+              "tags": [
+                "past-paper",
+                "utk2012",
+                "ctps",
+                "adraa",
+                "usim"
+              ],
+              "links": [
+                "note-balaghah1-bayan",
+                "note-metode-sastera-islam"
+              ],
+              "wikiLinks": [
+                "Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)",
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik"
+              ],
+              "summary_md": "# UTK2012 CTPS SEM I 20132014\n\nHimpunan kertas soalan peperiksaan **UTK2012 Critical Thinking & Problem Solving (CTPS)** merentasi beberapa sesi akademik.\n\n- **Kod Kursus:** UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)\n- **Saiz Fail PDF:** 1.52 MB (`1,593,948 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/UTK2012`)\n\n## Pautan Nota Berkaitan\n- [[Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)]]\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            },
+            {
+              "id": "pdf-1PX5zw4hl_",
+              "drive_file_id": "1PX5zw4hl_i9EH0aahdY1LD26uxODbtOn",
+              "drive_url": "https://drive.google.com/file/d/1PX5zw4hl_i9EH0aahdY1LD26uxODbtOn/view",
+              "preview_url": "https://drive.google.com/file/d/1PX5zw4hl_i9EH0aahdY1LD26uxODbtOn/preview",
+              "name": "UTK2012 CTPS SEM II 20132014.pdf",
+              "title": "UTK2012 CTPS SEM II 20132014",
+              "title_ar": "امتحان سابق: UTK2012 · التفكير النقدي وحل المشكلات — SEM II 20132014 نسخة أ",
+              "type": "file",
+              "kind": "past_paper",
+              "category": "past_paper",
+              "subject": "UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)",
+              "subjectCode": "UTK2012",
+              "batch": "Adraa",
+              "semester": "Semester 3",
+              "sizeBytes": 721497,
+              "tags": [
+                "past-paper",
+                "utk2012",
+                "ctps",
+                "adraa",
+                "usim"
+              ],
+              "links": [
+                "note-balaghah1-bayan",
+                "note-metode-sastera-islam"
+              ],
+              "wikiLinks": [
+                "Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)",
+                "Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik"
+              ],
+              "summary_md": "# UTK2012 CTPS SEM II 20132014\n\nHimpunan kertas soalan peperiksaan **UTK2012 Critical Thinking & Problem Solving (CTPS)** merentasi beberapa sesi akademik.\n\n- **Kod Kursus:** UTK2012 · Pemikiran Kritis & Penyelesaian Masalah (CTPS)\n- **Saiz Fail PDF:** 705 KB (`721,497 bytes`)\n- **Sumber:** Google Drive Rasmi NSI (`Past Years Paper/UTK2012`)\n\n## Pautan Nota Berkaitan\n- [[Balaghah I: Tashbih, Majaz & Kinayah (Ilm al-Bayan)]]\n- [[Metode Kesusasteraan Islam: Konsep Takmilah & Tauhidik]]",
+              "updated_at": "2026-12-17",
+              "uploaded_by_name": "NSI Admin"
+            }
+          ]
+        }
       ],
     },
   ],
